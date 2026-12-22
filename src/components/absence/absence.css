@@ -223,6 +223,7 @@
   background: var(--color-success-surface);
 }
 
+/* Report details: RTL throughout — each label above its value, both on the same right edge. */
 .absence-summary {
   display: flex;
   width: 100%;
@@ -231,16 +232,22 @@
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-lg);
   background: var(--color-card-inset);
-  text-align: start;
+  direction: rtl;
+  text-align: right;
 }
 
 .absence-summary > div {
   display: flex;
-  min-height: var(--control-height-lg);
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-2);
+  flex-direction: column;
+  align-items: flex-start; /* the right edge in RTL */
+  justify-content: center;
+  gap: 2px;
+  padding: var(--space-1-5) var(--space-2);
+}
+
+.absence-summary dt,
+.absence-summary dd {
+  text-align: right;
 }
 
 .absence-summary > div + div {
@@ -255,7 +262,6 @@
 
 .absence-summary-note {
   overflow-wrap: anywhere;
-  text-align: end;
 }
 
 /* Mobile: the date fields stack when two don't fit with their full value (e.g. 320px phones). */
@@ -263,17 +269,9 @@
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
 
-/* Mobile confirmation: each label above its value, so dates never wrap beside the label. */
+/* Mobile confirmation: a little tighter (the label-above-value layout is shared). */
 .absence-mobile .absence-summary > div {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2px;
   padding-block: var(--space-1);
-}
-
-.absence-mobile .absence-summary-note {
-  text-align: start;
 }
 
 .absence-nowrap {
