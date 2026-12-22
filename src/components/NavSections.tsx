@@ -1,12 +1,21 @@
-import { Fragment } from 'react'
+import { Fragment, type ComponentType } from 'react'
 import { visibleNavSections, type NavId } from '@/lib/navigation'
 import { navigate, useRoute } from '@/lib/router'
 import { useNavBadges } from '@/lib/notifications'
+import { DesktopCalendarIcon, DesktopClockIcon, DesktopDocumentIcon, DesktopUsersIcon } from './desktopIcons'
 import { NavBadge } from './NavBadge'
+
+/** The desktop sidebar's own icon set; the mobile menu uses each item's `Icon`. */
+const DESKTOP_ICONS: Record<NavId, ComponentType> = {
+  attendance: DesktopClockIcon,
+  absences: DesktopCalendarIcon,
+  'my-reports': DesktopDocumentIcon,
+  'team-reports': DesktopUsersIcon,
+}
 
 /**
  * Grouped main navigation (איזור אישי / איזור מנהל). Used by the desktop
- * sidebar (`dark`) and the mobile menu (`light`) so both stay identical.
+ * sidebar (`dark`) and the mobile menu (`light`) so both list the same destinations.
  */
 export function NavSections({ tone, onNavigate }: { tone: 'dark' | 'light'; onNavigate?: (id: NavId) => void }) {
   const sections = visibleNavSections()
@@ -24,6 +33,7 @@ export function NavSections({ tone, onNavigate }: { tone: 'dark' | 'light'; onNa
             <ul className="nav-section-list">
               {section.items.map(({ id, label, Icon }) => {
                 const active = id === current
+                const ItemIcon = tone === 'dark' ? DESKTOP_ICONS[id] : Icon
                 return (
                   <li key={id}>
                     <button
@@ -38,7 +48,7 @@ export function NavSections({ tone, onNavigate }: { tone: 'dark' | 'light'; onNa
                     >
                       {/* Desktop: the notification dot sits on the icon's corner; the mobile menu keeps it at the item's end. */}
                       <span className="nav-item-icon">
-                        <Icon />
+                        <ItemIcon />
                         {tone === 'dark' && <NavBadge badge={badges[id]} className="nav-badge-icon" part="dot" />}
                       </span>
                       <span>{label}</span>

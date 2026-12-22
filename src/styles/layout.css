@@ -1,48 +1,120 @@
-/* Desktop application shell: right-hand sidebar (RTL) + main content column. */
+/* Desktop application shell: two rounded surfaces on the page — side menu (right, RTL) and main panel. */
 
 .app-shell {
   display: flex;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--color-canvas-desktop);
+  gap: var(--shell-gap);
+  padding: var(--shell-gutter);
+  background: var(--shell-page);
+  font-family: var(--font-sans);
 }
 
 /* ---- Sidebar ---- */
 .sidebar {
-  --color-focus: var(--color-accent); /* green focus ring would vanish on the green sidebar */
+  --color-focus: var(--shell-focus);
+  --color-badge: var(--shell-badge);
+  --color-brand-mark: var(--shell-green);
+  --sidebar-height: calc(100vh - 2 * var(--shell-gutter));
+  --sidebar-height: calc(100dvh - 2 * var(--shell-gutter));
   position: sticky;
-  top: 0;
+  top: var(--shell-gutter);
   z-index: var(--z-sidebar);
   display: flex;
-  width: var(--sidebar-width);
-  height: 100vh;
-  height: 100dvh;
-  flex: 0 0 var(--sidebar-width);
+  height: var(--sidebar-height);
+  flex: 1 0 264px; /* with the panel's 999: 264px plus a hair, as in the design */
   flex-direction: column;
-  color: var(--color-text-on-dark);
-  background: var(--color-sidebar);
-  box-shadow: var(--shadow-sidebar);
+  gap: 32px;
+  padding: 32px 20px 24px;
+  border-radius: var(--shell-radius);
+  color: var(--shell-text);
+  background: var(--shell-card);
+  box-shadow: var(--shell-shadow);
+  line-height: normal;
 }
 
-/* Brand, nav icons and profile share one start edge: --space-4 from the sidebar edge. */
-/* Brand at the start (right), theme toggle at the end (left). */
-.sidebar-header {
-  display: flex;
-  height: var(--space-10);
+.sidebar .brand {
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-1);
-  padding: 0 var(--space-4);
-  border-bottom: 1px solid var(--color-border-on-dark);
+  align-self: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 22px;
+  font-weight: var(--font-weight-semibold);
+  line-height: normal;
 }
 
+.sidebar .brand-mark {
+  width: 46px;
+  height: 36px;
+}
+
+.profile {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.profile .profile-photo {
+  width: 104px;
+  height: 104px;
+  margin-bottom: 10px;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.profile-role {
+  color: var(--shell-text-secondary);
+  font-size: 15px;
+}
+
+/* Scrolls only when the window is too short for the menu; the 4px keep focus rings from being clipped. */
 .sidebar-nav {
   display: flex;
-  flex: 1 1 auto;
+  min-height: 0;
+  flex: 0 1 auto;
   flex-direction: column;
-  padding: var(--space-2);
+  gap: 8px;
+  margin: -4px;
+  padding: 4px;
   overflow-y: auto;
+}
+
+.sidebar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.sidebar .sidebar-action {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  color: var(--shell-round-ink);
+  background: var(--shell-round);
+}
+
+.sidebar .sidebar-action:hover {
+  background: var(--shell-divider);
+}
+
+.sidebar .sidebar-action svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Laptop heights (e.g. 1366×768): closer groups, so the whole menu fits without scrolling. */
+@media (height < 800px) {
+  .sidebar {
+    gap: 20px;
+  }
 }
 
 /* ---- Navigation sections (shared by the sidebar and the mobile menu) ---- */
@@ -55,10 +127,6 @@
   font-size: var(--text-caption-size);
   font-weight: var(--font-weight-medium);
   line-height: var(--text-caption-line);
-}
-
-.nav-section-dark .nav-section-title {
-  color: var(--color-text-on-dark-muted);
 }
 
 .nav-section-list {
@@ -76,10 +144,6 @@
   /* Width/style only: each tone (.nav-divider-dark / -light) sets the color. */
   border-width: 1px 0 0;
   border-style: solid;
-}
-
-.nav-divider-dark {
-  border-top-color: var(--color-border-on-dark);
 }
 
 .nav-item {
@@ -120,35 +184,8 @@
   color: var(--color-accent);
 }
 
-/* Dark tone (desktop sidebar). The light tone lives with the mobile menu. */
-.nav-item-dark {
-  color: var(--color-text-on-dark-secondary);
-}
-
-.nav-item-dark svg {
-  color: var(--color-text-on-dark-muted);
-}
-
-.nav-item-dark:hover {
-  color: var(--color-text-on-dark);
-  background: var(--color-surface-on-dark);
-}
-
-.nav-item-dark:hover svg {
-  color: var(--color-text-on-dark-secondary);
-}
-
-.nav-item-dark.active {
-  color: var(--color-text-on-dark);
-  background: var(--color-sidebar-active);
-}
-
-.nav-item-dark.active svg {
-  color: var(--color-accent);
-}
-
-/* Active indicator on the item's start edge (right in RTL). */
-.nav-item.active::before {
+/* Mobile menu: active indicator on the item's start edge (right in RTL). */
+.nav-item-light.active::before {
   content: '';
   position: absolute;
   top: var(--space-1-5);
@@ -176,78 +213,84 @@
   place-items: center;
 }
 
-/* Desktop sidebar: an 8px dot on the icon's top corner, ringed in the sidebar color so it reads apart from the icon. */
+/* ---- Desktop sidebar's navigation (tone `dark`) ---- */
+.nav-section-dark,
+.nav-section-dark .nav-section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-section-dark .nav-section-title {
+  display: block;
+  height: auto;
+  padding: 0 20px;
+  color: var(--shell-text-section);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+}
+
+.nav-divider-dark {
+  margin: 12px 20px;
+  border-top-color: var(--shell-divider);
+}
+
+.nav-item-dark {
+  height: 56px;
+  gap: 14px;
+  padding: 0 20px;
+  border-radius: 22px;
+  color: var(--shell-text-secondary);
+  font-size: 18px;
+  line-height: normal;
+}
+
+.nav-item-dark svg {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-item-dark:hover {
+  color: var(--shell-round-ink);
+}
+
+.nav-item-dark.active {
+  color: var(--shell-on-green);
+  background: var(--shell-green);
+}
+
+.nav-item-dark.active svg {
+  color: inherit;
+}
+
+/* 10px dot + 2px ring in the menu's color (border-box: 14px in all), on the icon's top-right corner. */
 .nav-badge.nav-badge-icon {
   position: absolute;
-  top: -3px;
-  inset-inline-end: -3px;
-  width: 8px;
-  height: 8px;
+  top: -4px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
   margin: 0;
-  box-shadow: 0 0 0 2px var(--color-sidebar);
+  border: 2px solid var(--shell-card);
 }
 
-.nav-item-dark:hover .nav-badge-icon {
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--palette-surface) 6%, var(--color-sidebar)); /* = the hover background, opaque */
-}
-
+/* On the green active item the ring takes the item's color, and the dot stays visible against it. */
 .nav-item-dark.active .nav-badge-icon {
-  box-shadow: 0 0 0 2px var(--color-sidebar-active);
-}
-
-.sidebar-footer {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-1-5);
-  padding: var(--space-2) var(--space-4);
-  border-top: 1px solid var(--color-border-on-dark);
-}
-
-.profile {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: var(--space-1-5);
-}
-
-.profile-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-}
-
-.profile-copy strong,
-.profile-copy span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.profile-copy strong {
-  color: var(--color-text-on-dark);
-}
-
-.profile-copy span {
-  color: var(--color-text-on-dark-muted);
-}
-
-.sidebar-action {
-  color: var(--color-text-on-dark-secondary);
-}
-
-.sidebar-action:hover {
-  color: var(--color-text-on-dark);
+  border-color: var(--shell-green);
+  background: var(--shell-badge-active);
 }
 
 /* ---- Main ---- */
 .main-content {
   display: flex;
   min-width: 0;
-  flex: 1 1 auto;
+  flex: 999 1 560px;
   justify-content: center;
-  padding: 56px var(--space-6) var(--space-6);
+  padding: var(--shell-panel-padding);
+  border-radius: var(--shell-radius);
+  background: var(--shell-panel);
+  box-shadow: var(--shell-shadow);
 }
 
 .page {
@@ -268,15 +311,11 @@
   margin: 0;
 }
 
-/*
- * App background (every screen, light theme): the שיבולת page (--palette-page) — beige organic
- * shapes with thin orange curves at the top-left and bottom-right corners, clean center. The two
- * corner pieces are cut from the dashboard artwork (matted: only shapes and curves are drawn) and
- * laid on its ivory, so they keep their proportions at any window width. Dark keeps its canvas.
- */
-:root:not([data-theme='dark']) .main-content {
-  background:
-    url('../assets/bg/bg-desktop-tl.webp') left top / clamp(150px, 17vw, 260px) auto no-repeat,
-    url('../assets/bg/bg-desktop-br.webp') right bottom / clamp(260px, 30vw, 460px) auto no-repeat,
-    var(--color-canvas-desktop);
+/* Overscroll and short pages show the shell's page color, not the mobile canvas. */
+body:has(> #root > .app-shell) {
+  background: #fcf3ee;
+}
+
+:root[data-theme='dark'] body:has(> #root > .app-shell) {
+  background: var(--dark-sidebar);
 }

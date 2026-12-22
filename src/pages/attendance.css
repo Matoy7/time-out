@@ -1,7 +1,233 @@
 /* Attendance screen (desktop). */
 
+/* ---- Page: greeting and date, then one card that fills the rest of the panel ---- */
+.attendance-page {
+  width: 100%;
+  gap: 32px;
+}
+
+.attendance-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  color: var(--shell-text);
+}
+
+.attendance-greeting {
+  margin: 0;
+  font-size: 42px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.date-pill {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 24px;
+  border-radius: 28px;
+  color: var(--shell-pill-ink);
+  background: var(--shell-pill);
+  font-size: 18px;
+  line-height: normal;
+}
+
+.date-pill svg {
+  flex: 0 0 auto;
+}
+
+.attendance-page .punch-card {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: visible; /* the clock's pulse and focus ring */
+  border: 0;
+  border-radius: var(--shell-card-radius);
+  background: var(--shell-card);
+  box-shadow: var(--shell-shadow);
+}
+
+.attendance-page .punch-card .card-body {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 32px var(--shell-panel-padding);
+}
+
+/*
+ * The light redesign colors for everything inside the page (working, summary, feedback, dialogs):
+ * the shared color roles, re-pointed here only. The dark theme keeps its own roles.
+ */
+:root:not([data-theme='dark']) .attendance-page {
+  --color-text: var(--shell-text);
+  --color-text-secondary: var(--shell-text-secondary);
+  --color-text-tertiary: var(--shell-text-section);
+  --color-text-on-dark: var(--shell-on-green);
+  --color-primary-action: var(--shell-green);
+  --color-primary-action-hover: var(--shell-green-ink);
+  --color-link: var(--shell-green-ink);
+  --color-link-underline: var(--shell-green);
+  --color-surface: var(--shell-card);
+  --color-surface-raised: var(--shell-card);
+  --color-surface-subtle: var(--shell-panel);
+  --color-surface-hover: var(--shell-round);
+  --color-border: var(--shell-divider);
+  --color-tint: var(--shell-panel);
+  --color-tint-border: var(--shell-divider);
+  --color-icon-tile-surface: var(--shell-round);
+  --color-icon-tile-ink: var(--shell-round-ink);
+  --color-highlight: var(--shell-lime-hover);
+  --color-highlight-ink: var(--shell-green-ink);
+  --color-overlay: color-mix(in srgb, var(--shell-text) 44%, transparent);
+  --color-success: var(--shell-green);
+  --color-success-ink: var(--shell-green-ink);
+  --color-success-surface: var(--shell-lime-hover);
+  --color-success-border: var(--shell-lime);
+}
+
+.attendance-page {
+  --color-focus: var(--shell-focus);
+  color: var(--color-text); /* re-resolve the inherited body color with the roles above */
+}
+
+/* ---- Before clock-in ---- */
+.punch-card .state-idle {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--shell-text);
+  line-height: normal;
+}
+
+.punch-card .idle-title {
+  align-self: flex-start;
+  font-size: 24px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.idle-prompt {
+  margin: 0;
+  font-size: 30px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.7;
+}
+
+/* The banner brings its own bottom space: no second gap under it, so the card grows as little as possible. */
+.state-idle .feedback-slot {
+  margin-bottom: -24px;
+}
+
+.state-idle .feedback-clip {
+  padding-bottom: 12px;
+}
+
+/* The clock is the clock-in button. Windows shorter than 980px shrink the circle only; the time stays 25% of it. */
+.clock {
+  position: relative;
+  width: min(100%, clamp(240px, 100vh - 540px, 440px));
+  width: min(100%, clamp(240px, 100dvh - 540px, 440px));
+  flex: 0 0 auto;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.clock-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--shell-text);
+  background: var(--shell-card);
+  font-family: inherit;
+  font-size: 25cqw;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  animation: clock-pulse 3s ease-out infinite;
+}
+
+.clock-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--shell-green);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .clock-btn:hover {
+    background: var(--shell-lime-hover);
+  }
+}
+
+.clock-btn:active,
+.clock-btn.is-loading {
+  color: var(--shell-on-green);
+  background: var(--shell-green);
+}
+
+.clock-btn.is-loading {
+  cursor: progress;
+  animation: none;
+}
+
+.clock-btn:focus-visible {
+  outline: 4px solid var(--shell-focus);
+  outline-offset: 6px;
+}
+
+@keyframes clock-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--shell-green) 28%, transparent);
+  }
+
+  65%,
+  100% {
+    box-shadow: 0 0 0 24px color-mix(in srgb, var(--shell-green) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock-btn {
+    animation: none;
+  }
+}
+
+.punch-card .manual-entry-lime {
+  width: min(100%, 440px);
+  min-height: 76px;
+  flex: 0 0 auto;
+  gap: 14px;
+  padding: 0 28px;
+  border-radius: 38px;
+  color: var(--shell-lime-ink);
+  background: var(--shell-lime);
+  font-size: 22px;
+  font-weight: var(--font-weight-semibold);
+  line-height: normal;
+  text-decoration: none;
+}
+
+.punch-card .manual-entry-lime svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---- Working / day summary: content as before, centered in the card ---- */
+
 .punch-card .card-body {
-  padding-top: var(--space-3);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,10 +241,6 @@
 /* Feedback spans the state column, like the stat panel and summary below it. */
 .punch-card .feedback-slot {
   width: min(var(--state-max-width), 100%);
-}
-
-.punch-clock {
-  margin-top: var(--space-2);
 }
 
 .punch-card .punch-action {
@@ -35,10 +257,6 @@
   display: flex;
   align-items: center;
   gap: var(--space-1-5);
-}
-
-.punch-card .card-footer {
-  padding-block: 20px;
 }
 
 /* Location: filled pin and a round edit button, both on soft blue circles. */
@@ -89,47 +307,24 @@
 }
 
 /*
- * Large desktop screens. The attendance page grows with the window from 1280px (today's sizes,
- * unchanged at 1280 and below) to 1920px (its full size), then stops: each value is a linear
- * clamp(at-1280, …, at-1920). Overriding the tokens on the page scales the card, clock, action,
- * type and spacing together, keeping their proportions. Only on screens at least 860px tall: short
- * laptop screens (e.g. 1366×768) keep today's sizes so the working state still fits. Mobile has its
- * own screen (≤760px).
+ * Large desktop screens: the working and summary content grows with the window from 1280px to
+ * 1920px, then stops (each value is a linear clamp). Only on screens at least 860px tall, so short
+ * laptop screens still fit it. The idle state has fixed sizes and is not affected.
  */
-@media (width > 760px) {
-  /* Centered in the content area (beside the sidebar) both ways. */
-  .attendance-page {
-    margin-block: auto;
-  }
-}
-
 @media (width > 760px) and (height >= 860px) {
-  .attendance-page {
-    --content-max-width: clamp(620px, 40.625vw + 100px, 880px);
+  .attendance-page .state-working,
+  .attendance-page .state-summary {
     --state-max-width: clamp(400px, 18.75vw + 160px, 520px); /* work stats, day summary, feedback */
     --punch-action-width: clamp(320px, 15.625vw + 120px, 420px);
     --control-height-lg: clamp(56px, 1.25vw + 40px, 64px);
-    --text-display-size: clamp(88px, 5vw + 24px, 120px); /* the clock */
+    --text-display-size: clamp(88px, 5vw + 24px, 120px); /* the timer */
     --text-display-line: clamp(88px, 5vw + 24px, 120px);
-    --text-title-size: clamp(30px, 1.25vw + 14px, 38px); /* greeting */
-    --text-title-line: clamp(40px, 1.25vw + 24px, 48px);
-    --text-body-lg-size: clamp(17px, 0.46875vw + 11px, 20px); /* date, action label */
+    --text-body-lg-size: clamp(17px, 0.46875vw + 11px, 20px); /* action label */
     --text-body-lg-line: clamp(24px, 0.625vw + 16px, 28px);
-    --text-heading-size: clamp(18px, 0.625vw + 10px, 22px); /* "שעת כניסה", elapsed title */
+    --text-heading-size: clamp(18px, 0.625vw + 10px, 22px);
     --text-heading-line: clamp(28px, 0.625vw + 20px, 32px);
     --text-heading-lg-size: clamp(24px, 0.625vw + 16px, 28px); /* start / current time values */
     --text-heading-lg-line: clamp(32px, 0.625vw + 24px, 36px);
-
-    gap: clamp(var(--space-3), 1.25vw + 8px, var(--space-4));
-    padding-bottom: clamp(0px, 4vh, var(--space-6)); /* optically a little above the middle */
-  }
-
-  .attendance-page .punch-card .card-body {
-    padding: clamp(24px, 2.5vw - 8px, 40px) clamp(32px, 5vw - 32px, 64px) clamp(32px, 2.5vw, 48px);
-  }
-
-  .attendance-page .punch-clock {
-    margin-top: clamp(16px, 1.25vw, 24px);
   }
 
   .attendance-page .punch-action {
@@ -139,10 +334,5 @@
 
   .attendance-page .manual-entry {
     margin-top: clamp(24px, 1.25vw + 8px, 32px);
-  }
-
-  .attendance-page .card-footer {
-    padding-block: clamp(20px, 0.625vw + 12px, 24px);
-    padding-inline: clamp(32px, 5vw - 32px, 64px);
   }
 }

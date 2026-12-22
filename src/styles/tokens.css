@@ -292,6 +292,67 @@
   --shadow-action: 0 2px 4px color-mix(in srgb, #000 25%, transparent), 0 12px 24px -12px color-mix(in srgb, #000 70%, transparent);
 }
 
+/*
+ * Desktop redesign (>760px). Scoped to the desktop shell, so :root and mobile are untouched.
+ * Dialogs opened from a desktop page live inside .app-shell and inherit these.
+ */
+.app-shell {
+  --font-sans: 'Rubik', 'Heebo', Arial, sans-serif;
+
+  --shell-page: #fcf3ee;
+  --shell-panel: #fffaf7;
+  --shell-card: #ffffff; /* cards and the side menu */
+  --shell-green: #2b817d; /* ring, active nav item, logo, notification dot */
+  --shell-green-ink: #1f6b67; /* green as text */
+  --shell-on-green: #ffffff;
+  --shell-badge: var(--shell-green);
+  --shell-badge-active: var(--shell-on-green); /* on the green active item */
+  --shell-lime: #dff393;
+  --shell-lime-hover: #f4fbdc;
+  --shell-lime-ink: #1b2a41;
+  --shell-text: #1b2a41;
+  --shell-text-secondary: #55616f;
+  --shell-text-section: #64707d;
+  --shell-pill: #eeecee;
+  --shell-pill-ink: #46525f;
+  --shell-round: #eeedef;
+  --shell-round-ink: #273c53;
+  --shell-divider: #e8e9ec;
+  --shell-focus: #273c53;
+  --shell-shadow: 0 6px 24px rgba(92, 62, 44, 0.06);
+
+  --shell-gutter: clamp(12px, 2.2vw, 32px);
+  --shell-gap: 24px;
+  --shell-radius: 44px;
+  --shell-card-radius: 32px;
+  --shell-panel-padding: clamp(20px, 2.8vw, 40px);
+}
+
+/* Same layout in the dark theme, on the existing dark colors. */
+:root[data-theme='dark'] .app-shell {
+  --shell-page: var(--dark-sidebar);
+  --shell-panel: var(--dark-canvas);
+  --shell-card: var(--dark-surface);
+  --shell-green: var(--dark-primary);
+  --shell-green-ink: var(--color-success);
+  --shell-on-green: var(--palette-surface);
+  --shell-badge: var(--palette-accent);
+  --shell-badge-active: var(--palette-accent);
+  --shell-lime: var(--dark-surface-3);
+  --shell-lime-hover: var(--dark-surface-3);
+  --shell-lime-ink: var(--dark-text);
+  --shell-text: var(--dark-text);
+  --shell-text-secondary: var(--color-text-secondary);
+  --shell-text-section: var(--color-text-tertiary);
+  --shell-pill: var(--dark-surface-3);
+  --shell-pill-ink: var(--dark-text);
+  --shell-round: var(--dark-surface-3);
+  --shell-round-ink: var(--dark-text);
+  --shell-divider: var(--color-border);
+  --shell-focus: var(--palette-accent);
+  --shell-shadow: none;
+}
+
 /* The mobile layout renders at ≤760px (keep in sync with MOBILE_QUERY in src/hooks/useIsMobile.ts); the type scale steps down there. */
 @media (max-width: 760px) {
   :root {

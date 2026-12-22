@@ -1,13 +1,14 @@
 import { formatLongDate, greetingFor, toTimeOfDay } from '@/lib/time'
 import { USER } from '@/lib/profile'
 import { useAttendanceFlow } from '@/hooks/useAttendanceFlow'
-import { Button, Card, CardBody, CardFooter, TimeDisplay } from '@/components/ui'
+import { Button, Card, CardBody } from '@/components/ui'
 import { ClockIcon, LogoutIcon } from '@/components/icons'
 import { WorkingStatus } from '@/components/attendance/WorkingStatus'
 import { DaySummary } from '@/components/attendance/DaySummary'
-import { LocationRow } from '@/components/attendance/LocationRow'
+import { ClockButton } from '@/components/attendance/ClockButton'
 import { AttendanceFeedback } from '@/components/attendance/AttendanceFeedback'
 import { ManualEntry } from '@/components/attendance/ManualEntry'
+import { DesktopCalendarIcon, DesktopPencilIcon } from '@/components/desktopIcons'
 import './attendance.css'
 
 const TITLE_ID = 'attendance-title'
@@ -22,35 +23,30 @@ export function AttendancePage() {
 
   return (
     <div className="page attendance-page">
-      <header className="page-header">
-        <p className="text-body-lg text-secondary">{formatLongDate(now)}</p>
-        <h1 className="text-title" data-page-title tabIndex={-1}>
+      <header className="attendance-header">
+        <h1 className="attendance-greeting" data-page-title tabIndex={-1}>
           {greetingFor(now)}, {USER.firstName}
         </h1>
+        <p className="date-pill">
+          <DesktopCalendarIcon size={22} />
+          <span>{formatLongDate(now)}</span>
+        </p>
       </header>
 
       <Card className="punch-card" aria-labelledby={TITLE_ID}>
         <CardBody>
-          <div className="state-enter" key={status}>
+          <div className={`state-enter state-${status}`} key={status}>
             {/* Result of the last action: above the attendance details, inside the card. */}
             <AttendanceFeedback feedback={feedback} onDismiss={dismissFeedback} />
 
             {status === 'idle' && (
               <>
-                <h2 id={TITLE_ID} className="text-heading">
+                <h2 id={TITLE_ID} className="idle-title">
                   שעת כניסה
                 </h2>
-                <TimeDisplay className="punch-clock" value={time} dateTime={time} />
-                <Button
-                  className="punch-action"
-                  size="lg"
-                  onClick={clockIn}
-                  loading={pending === 'in'}
-                  icon={<ClockIcon strokeWidth={1.8} />}
-                >
-                  {pending === 'in' ? 'מדווח כניסה…' : 'דווח כניסה'}
-                </Button>
-                <ManualEntry action="in" variant="modal" className="manual-entry text-body" disabled={busy} {...manual} />
+                <p className="idle-prompt">לחץ על השעה בשביל לדווח כניסה:</p>
+                <ClockButton time={time} onClick={clockIn} loading={pending === 'in'} />
+                <ManualEntry action="in" variant="modal" className="manual-entry-lime" icon={<DesktopPencilIcon size={28} />} disabled={busy} {...manual} />
               </>
             )}
 
@@ -80,10 +76,6 @@ export function AttendancePage() {
             )}
           </div>
         </CardBody>
-
-        <CardFooter>
-          <LocationRow variant="footer" />
-        </CardFooter>
       </Card>
 
       <p className="sr-only" role="status" aria-live="polite">

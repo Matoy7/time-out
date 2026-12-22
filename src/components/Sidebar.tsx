@@ -1,31 +1,30 @@
 import { USER } from '@/lib/profile'
 import { Avatar, IconButton } from '@/components/ui'
 import { Brand } from '@/components/Brand'
-import { LogoutIcon } from '@/components/icons'
+import { SunIcon } from '@/components/icons'
+import { DesktopLogoutIcon, DesktopMoonIcon } from '@/components/desktopIcons'
 import { NavSections } from '@/components/NavSections'
 import { ThemeToggle } from '@/components/ThemeToggle'
 
+/** Desktop side menu, top to bottom: logo, user, navigation, theme toggle and logout. */
 export function Sidebar() {
   return (
     <aside className="sidebar">
-      <div className="sidebar-header">
-        <Brand tone="on-dark" />
-        <ThemeToggle tone="on-dark" className="sidebar-action" />
+      <Brand tone="on-light" />
+
+      <div className="profile">
+        <Avatar tone="plain" className="profile-photo" />
+        <strong className="profile-name">{USER.fullName}</strong>
+        <span className="profile-role">{USER.role}</span>
       </div>
 
       <nav className="sidebar-nav" aria-label="ניווט ראשי">
         <NavSections tone="dark" />
       </nav>
 
-      <div className="sidebar-footer">
-        <div className="profile">
-          <Avatar tone="on-dark" />
-          <div className="profile-copy">
-            <strong className="text-label">{USER.fullName}</strong>
-            <span className="text-caption">{USER.role}</span>
-          </div>
-        </div>
-        <IconButton className="logout sidebar-action" tone="on-dark" label="התנתק" icon={<LogoutIcon />} />
+      <div className="sidebar-actions">
+        <ThemeToggle tone="ghost" className="sidebar-action" moonIcon={<DesktopMoonIcon size={22} />} sunIcon={<SunIcon size={22} strokeWidth={1.5} />} />
+        <IconButton className="logout sidebar-action" label="התנתק" icon={<DesktopLogoutIcon size={22} />} />
       </div>
     </aside>
   )

@@ -2,7 +2,7 @@ import { APP_NAME } from '@/lib/app'
 
 /**
  * The טיים אאוט logo: a clock with speed lines, one stroke in the brand accent (--color-brand-mark,
- * orange). The same artwork is public/favicon.svg.
+ * orange; green on the desktop sidebar). The same artwork is public/favicon.svg.
  */
 export function LogoMark({ className = '' }: { className?: string }) {
   return (

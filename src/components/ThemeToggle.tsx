@@ -1,11 +1,12 @@
+import type { ReactNode } from 'react'
 import { IconButton } from '@/components/ui'
 import { MoonIcon, SunIcon } from '@/components/icons'
 import { useTheme } from '@/hooks/useTheme'
 
-type Props = { tone: 'on-dark' | 'ghost'; size?: 'md' | 'touch'; className?: string }
+type Props = { tone: 'on-dark' | 'ghost'; size?: 'md' | 'touch'; className?: string; moonIcon?: ReactNode; sunIcon?: ReactNode }
 
 /** Switches between light and dark mode. The icon and label name the mode it switches to. */
-export function ThemeToggle({ tone, size = 'md', className = '' }: Props) {
+export function ThemeToggle({ tone, size = 'md', className = '', moonIcon = <MoonIcon />, sunIcon = <SunIcon /> }: Props) {
   const { theme, toggle } = useTheme()
   const toDark = theme === 'light'
   const label = toDark ? 'מעבר למצב כהה' : 'מעבר למצב בהיר'
@@ -16,7 +17,7 @@ export function ThemeToggle({ tone, size = 'md', className = '' }: Props) {
       size={size}
       label={label}
       title={label}
-      icon={toDark ? <MoonIcon /> : <SunIcon />}
+      icon={toDark ? moonIcon : sunIcon}
       onClick={toggle}
     />
   )
