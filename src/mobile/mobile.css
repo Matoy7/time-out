@@ -312,7 +312,7 @@
   font-size: var(--text-label-size);
   line-height: var(--text-label-line);
   border: 0; /* a text action (icon + label), no frame */
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   color: var(--color-outline-action-ink);
   background: transparent;
   font-weight: var(--font-weight-semibold);
@@ -409,7 +409,7 @@
   padding: 0 var(--space-0-5);
   border: 0;
   position: relative;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-2xl);
   color: var(--color-text-on-dark-secondary);
   background: transparent;
   font-family: inherit;
@@ -613,7 +613,7 @@
   gap: var(--space-1-5);
   padding: 0 var(--space-1);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-2xl);
   color: var(--color-text);
   background: transparent;
   font-family: inherit;

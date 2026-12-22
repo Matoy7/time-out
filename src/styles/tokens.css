@@ -161,6 +161,7 @@
   --radius-lg: 8px;
   --radius-xl: 0; /* main frames */
   --radius-nav: 16px; /* mobile bottom navigation's top corners (matched reference) */
+  --radius-2xl: 24px; /* the attendance card (שעת כניסה) and navigation items */
   --radius-full: 9999px;
 
   /* Elevation (dark at low alpha) */
