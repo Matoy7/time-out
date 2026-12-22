@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#ece3d3" />
     <script>
       // The app was renamed to time-out: move data saved under the old "smartime." keys to
-      // "time-out." once, before any app code reads storage (attendance, absences, approvals, theme…).
+      // "time-out." once, before any app code reads storage (attendance, absences, approvals…).
       try {
         var old = []
         for (var i = 0; i < localStorage.length; i++) {
@@ -21,15 +21,10 @@
           localStorage.removeItem(old[j])
         }
       } catch (e) {}
-      // Theme before first paint (no light flash). Same rules as src/lib/theme.ts.
+      // Dark mode was removed: drop the choice saved by earlier versions.
       try {
-        var t = localStorage.getItem('time-out.theme')
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-      } catch (e) {
-        t = 'light'
-      }
-      document.documentElement.dataset.theme = t
-      if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#021713')
+        localStorage.removeItem('time-out.theme')
+      } catch (e) {}
     </script>
     <!-- figma:head-end -->
   </head>

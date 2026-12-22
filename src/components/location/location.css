@@ -1,6 +1,6 @@
 /*
  * Location editing: the picker and its states. The dialog shell (.sheet-modal / .sheet-drawer)
- * lives in src/styles/sheet.css, shared with other sheets. Tokens only (dark theme applies).
+ * lives in src/styles/sheet.css, shared with other sheets. Tokens only.
  */
 
 /* ---- Current location ---- */

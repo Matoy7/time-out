@@ -50,18 +50,6 @@
   padding-top: var(--safe-top);
 }
 
-/* Theme toggle sits beside the profile, at the bar's end (left in RTL). */
-.m-topbar-actions {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: var(--space-0-5);
-}
-
-.m-theme-toggle {
-  color: var(--color-text-secondary);
-}
-
 .m-avatar-button {
   display: grid;
   width: var(--touch-target);
@@ -267,11 +255,6 @@
 
 .m-punch-actions .punch-orb:not(:disabled)::after {
   animation-delay: 1.4s;
-}
-
-/* Dark theme: the same green, lifted so the rings read against the dark page. */
-:root[data-theme='dark'] .m-punch-card {
-  --orb-pulse-color: color-mix(in srgb, var(--palette-primary) 55%, #fff);
 }
 
 @keyframes orb-pulse {
@@ -645,17 +628,17 @@
 }
 
 /*
- * App background on mobile (every screen, light theme): the approved warm ivory paper artwork
+ * App background on mobile (every screen): the approved warm ivory paper artwork
  * for phones. Drawn on a fixed layer behind the content, so long screens scroll over it and the
  * corner shapes stay at the screen's corners (no stretching on tall pages; works on iOS too).
  */
-:root:not([data-theme='dark']) .m-app {
+.m-app {
   position: relative;
   isolation: isolate;
   background: var(--color-canvas);
 }
 
-:root:not([data-theme='dark']) .m-app::before {
+.m-app::before {
   content: '';
   position: fixed;
   z-index: -1;

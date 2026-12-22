@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { Brand } from '@/components/Brand'
 import { USER } from '@/lib/profile'
 import { Avatar } from '@/components/ui'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { BottomNav } from './BottomNav'
 import './mobile.css'
 
@@ -18,12 +17,9 @@ export function MobileShell({ children, fit = false }: { children: ReactNode; fi
     <div className="m-app" dir="rtl">
       <header className="m-topbar focus-on-canvas">
         <Brand tone="on-light" />
-        <div className="m-topbar-actions">
-          <ThemeToggle tone="ghost" size="touch" className="m-theme-toggle" />
-          <button className="m-avatar-button" type="button" aria-label={`פרופיל משתמש: ${USER.fullName}`}>
-            <Avatar tone="on-light" />
-          </button>
-        </div>
+        <button className="m-avatar-button" type="button" aria-label={`פרופיל משתמש: ${USER.fullName}`}>
+          <Avatar tone="on-light" />
+        </button>
       </header>
 
       <main className={`m-main ${fit ? 'm-main-fit' : ''}`}>{children}</main>

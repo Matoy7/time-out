@@ -1,7 +1,7 @@
 /*
  * Request type badge: a pill (status badges are square-cornered) with one color per type, all
  * from the product palette — no new hues. Each type sets --type-hue; surface, border and text are
- * mixed from it against the theme's surface / text, so the same rules work in light and dark.
+ * mixed from it against the surface and text colors.
  *   אישור נוכחות  green (primary)     אישור חופשה  orange (accent)     אישור מחלה  coral (danger)
  *   אישור מילואים olive (accent+green) היעדרות אחרת neutral
  */
@@ -55,14 +55,4 @@
   --type-hue: var(--color-text-secondary);
   --type-tint: 0%;
   border-style: dashed;
-}
-
-/* Dark theme: the palette green is too deep to read on dark surfaces — use its lifted tone. */
-:root[data-theme='dark'] .request-type-attendance {
-  --type-hue: color-mix(in srgb, var(--dark-primary) 70%, var(--palette-surface));
-  --type-tint: 22%;
-}
-
-:root[data-theme='dark'] .request-type {
-  --type-ink: 35%;
 }
