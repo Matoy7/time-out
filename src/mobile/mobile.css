@@ -346,7 +346,7 @@
   padding: 0 var(--space-0-5);
   border: 0;
   position: relative;
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-md);
   color: var(--color-text-on-dark-secondary);
   background: transparent;
   font-family: inherit;
@@ -550,7 +550,7 @@
   gap: var(--space-1-5);
   padding: 0 var(--space-1);
   border: 0;
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-md);
   color: var(--color-text);
   background: transparent;
   font-family: inherit;

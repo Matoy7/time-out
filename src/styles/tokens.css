@@ -176,14 +176,14 @@
   --color-warning-ink: var(--palette-accent-ink); /* 5.3:1 on its surface */
 
   /* Radius */
-  /* Corners: main cards 24px (--radius-card), buttons 12px (--radius-button); smaller frames
-     (fields, tiles, banners, tabs) are barely rounded; circles use --radius-full. */
+  /* Corners: tight and consistent — cards and panels 12px (--radius-card), buttons and inner
+     frames 8px (--radius-button, sm/md/lg); circles use --radius-full. No 16px+ bubbles. */
   --radius-sm: 8px;
   --radius-md: 8px;
   --radius-lg: 8px;
   --radius-xl: 0; /* main frames */
-  --radius-nav: 16px; /* mobile bottom navigation's top corners (matched reference) */
-  --radius-2xl: 24px; /* main cards (--radius-card) and mobile navigation items */
+  --radius-nav: 12px; /* mobile bottom navigation's top corners */
+  --radius-2xl: 12px; /* main cards and panels (--radius-card) */
   --radius-full: 9999px;
 
   /* Elevation (dark at low alpha) */
@@ -209,7 +209,7 @@
   --control-height-lg: 56px;
   --punch-action-width: 320px; /* desktop punch / state action */
   --state-max-width: 400px; /* work stats and day summary column */
-  --radius-button: 12px;
+  --radius-button: 8px;
   --radius-card: var(--radius-2xl); /* main cards */
   --icon-size-md: 20px;
   --icon-size-lg: 24px;
