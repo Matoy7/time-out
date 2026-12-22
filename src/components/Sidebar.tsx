@@ -3,14 +3,12 @@ import { Avatar, IconButton } from '@/components/ui'
 import { Brand } from '@/components/Brand'
 import { LogoutIcon } from '@/components/icons'
 import { NavSections } from '@/components/NavSections'
-import { ThemeToggle } from '@/components/ThemeToggle'
 
 export function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
         <Brand tone="on-dark" />
-        <ThemeToggle tone="on-dark" className="sidebar-action" />
       </div>
 
       <nav className="sidebar-nav" aria-label="ניווט ראשי">

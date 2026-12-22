@@ -351,7 +351,3 @@
 /* Very narrow phones: one filter per row, so month and type values aren't cut off. */
 
 
-/* Dark theme: green text would be too faint on the dark surface; the green top bar marks the tab. */
-:root[data-theme='dark'] .m-segmented button.active {
-  color: var(--color-text);
-}

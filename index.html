@@ -21,15 +21,10 @@
           localStorage.removeItem(old[j])
         }
       } catch (e) {}
-      // Theme before first paint (no light flash). Same rules as src/lib/theme.ts.
+      // Light only (no dark mode): forget a theme choice saved by earlier versions.
       try {
-        var t = localStorage.getItem('time-out.theme')
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-      } catch (e) {
-        t = 'light'
-      }
-      document.documentElement.dataset.theme = t
-      if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#021713')
+        localStorage.removeItem('time-out.theme')
+      } catch (e) {}
     </script>
     <!-- figma:head-end -->
   </head>

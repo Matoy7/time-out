@@ -60,11 +60,9 @@ Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `mai
 - `src/components/attendance/LocationRow.tsx` — work location, `footer` (desktop) and `tile` (mobile) variants (pin, details, edit)
 - `src/components/attendance/AttendanceFeedback.tsx` — action feedback banner
 - `src/styles/layout.css` — desktop shell (RTL sidebar with profile pinned to the bottom, content column)
-- Light / dark theme: `:root[data-theme='dark']` in `tokens.css` overrides color roles only; `src/lib/theme.ts` + `useTheme` + `ThemeToggle`
-  (desktop: sidebar header; mobile: top bar). Follows the OS setting until the user toggles; the choice is kept in `localStorage`
-  (`time-out.theme`) and an inline script in `index.html` applies it before first paint.
+- Light theme only (no dark mode), whatever the device setting.
 - Palette (`src/styles/tokens.css`): primary deep forest green `#064E40` (primary buttons, active states, key UI), accent warm
   orange `#F4A340` (secondary actions, highlights, icons, selected navigation, logo), background warm cream `#F7F3ED`, cards
   off-white `#FFFCF7`. Every other color is a tint/shade of these (`color-mix`); the only extra hue is the error/rejected red.
-  Text ≥ 4.5:1 throughout; dark theme is a deep-green version of the same palette.
+  Text ≥ 4.5:1 throughout.
 - `src/styles/fonts.css` — self-hosted Heebo variable font (one family, weights via tokens)

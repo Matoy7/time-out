@@ -1,6 +1,6 @@
 /*
  * הכנסה ידנית של שעה — the form inside the shared sheet shell (src/styles/sheet.css):
- * centered modal on desktop, bottom sheet on mobile. Tokens only (dark theme applies).
+ * centered modal on desktop, bottom sheet on mobile. Tokens only.
  */
 .me-dialog.sheet-modal {
   width: min(480px, calc(100vw - 2 * var(--space-4)));

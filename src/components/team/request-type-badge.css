@@ -57,12 +57,3 @@
   border-style: dashed;
 }
 
-/* Dark theme: the palette green is too deep to read on dark surfaces — use its lifted tone. */
-:root[data-theme='dark'] .request-type-attendance {
-  --type-hue: color-mix(in srgb, var(--dark-primary) 70%, var(--palette-surface));
-  --type-tint: 22%;
-}
-
-:root[data-theme='dark'] .request-type {
-  --type-ink: 35%;
-}

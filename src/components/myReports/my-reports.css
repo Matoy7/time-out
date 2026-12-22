@@ -1,5 +1,5 @@
 /*
- * הדיווחים שלי — shared pieces and the desktop layout. Tokens only (dark theme applies).
+ * הדיווחים שלי — shared pieces and the desktop layout. Tokens only.
  * White cards with delicate borders and soft shadows; green for actual hours, warm tint for targets.
  */
 
@@ -215,7 +215,7 @@
   padding: 0 var(--space-1-5);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  /* Green action text; mixed with the text color so it stays readable in the dark theme too. */
+  /* Green action text, mixed with the text color for contrast. */
   color: color-mix(in srgb, var(--color-primary-action) 70%, var(--color-text));
   background: var(--color-surface);
   font-family: inherit;
