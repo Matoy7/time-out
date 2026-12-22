@@ -39,7 +39,9 @@
     caret-color: var(--color-primary-action);
   }
 
+  /* Thin: in Chrome, scrollbar-color alone falls back to the wide classic scrollbar with arrows. */
   html {
+    scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--palette-ink) 28%, transparent) transparent;
   }
 
