@@ -49,17 +49,18 @@
    * is a tint, shade or alpha of them (derived with color-mix). The only extra hue is the
    * restrained red for errors / rejected reports, which feedback cannot do without.
    */
-  --palette-primary: #064e40; /* deep forest green: primary actions, active states, key UI */
-  --palette-accent: #f4a340; /* warm orange: secondary actions, highlights, icons, selected nav */
+  --palette-primary: #005b46; /* primary green: primary actions, active states, key UI */
+  --palette-sidebar: #004d3b; /* dark green: desktop sidebar and mobile bottom navigation */
+  --palette-ink: #064b3b; /* dark green: text and headings */
+  --palette-accent: #d9a653; /* gold: highlights, icons, selected navigation, logo */
   --palette-background: #f7f3ed; /* warm cream: base for light tints */
-  --palette-page: #ece3d3; /* page background (שיבולת): every screen, desktop and mobile */
-  --palette-surface: #fffcf7; /* off-white cards */
+  --palette-page: #f5ebdd; /* main background: every screen, desktop and mobile */
+  --palette-surface: #fffcf7; /* off-white: raised controls on cards */
   --palette-danger: #e5675b; /* errors and rejected reports only */
-  --palette-card: #f1f6ef; /* card surface: every card in the app */
-  --palette-card-border: #e2ebdd; /* card outline */
+  --palette-card: #fffefc; /* card background: every main card in the app */
+  --palette-card-border: #e9dccb; /* card border */
 
   /* Derived anchors */
-  --palette-ink: color-mix(in srgb, var(--palette-primary) 70%, #000); /* text: deepest green (12:1 on cream) */
   --palette-accent-ink: color-mix(in srgb, var(--palette-accent) 55%, #000); /* orange as text (≥ 5.3:1 on cream) */
 
   /* Mobile attendance orb (דווח כניסה / יציאה): green disc, lit top-left, soft green glow.
@@ -72,10 +73,10 @@
   --color-outline-action-border: var(--palette-accent);
 
   /* Primary (green) and navigation roles */
-  --color-sidebar: var(--palette-primary); /* desktop sidebar */
-  --color-sidebar-active: color-mix(in srgb, var(--palette-accent) 32%, var(--palette-ink)); /* selected nav item: warm orange-brown (cream text 7:1) */
+  --color-sidebar: var(--palette-sidebar); /* desktop sidebar */
+  --color-sidebar-active: color-mix(in srgb, var(--palette-accent) 24%, var(--palette-sidebar)); /* selected nav item: soft olive green, gold indicator */
   --color-primary-action: var(--palette-primary);
-  --color-primary-action-hover: color-mix(in srgb, var(--palette-primary) 78%, #000);
+  --color-primary-action-hover: color-mix(in srgb, var(--palette-primary) 88%, #000); /* a little darker */
   --color-icon-tile-ink: var(--palette-ink); /* icon inside IconTile */
   --color-icon-tile-surface: var(--color-tint); /* IconTile badge */
   --color-accent: var(--palette-accent); /* selected-nav icon and indicator, logo */
@@ -97,16 +98,16 @@
   --color-primary-action-hover-mobile: var(--color-primary-action-hover);
   --color-link-mobile: var(--color-link);
   --color-link-underline-mobile: var(--color-link-underline);
-  --color-nav-surface-mobile: var(--palette-primary); /* bottom navigation bar */
+  --color-nav-surface-mobile: var(--palette-sidebar); /* bottom navigation bar: same green as the sidebar */
   --color-nav-active-mobile: var(--color-sidebar-active); /* active bottom-nav tab */
 
   /* Text (ink over surface; all ≥ 4.5:1 on surface, background and tints) */
   --color-text: var(--palette-ink);
   --color-text-secondary: color-mix(in srgb, var(--palette-ink) 78%, var(--palette-surface));
   --color-text-tertiary: color-mix(in srgb, var(--palette-ink) 76%, var(--palette-surface)); /* ≥ 4.5:1 on the שיבולת page too */
-  --color-text-on-dark: var(--palette-surface);
-  --color-text-on-dark-secondary: color-mix(in srgb, var(--palette-surface) 78%, var(--palette-ink));
-  --color-text-on-dark-muted: color-mix(in srgb, var(--palette-surface) 66%, var(--palette-ink)); /* 4.7:1 on the green */
+  --color-text-on-dark: #fff; /* white: primary buttons, active navigation, the orb label */
+  --color-text-on-dark-secondary: color-mix(in srgb, #fff 84%, var(--palette-sidebar)); /* softened white: sidebar items */
+  --color-text-on-dark-muted: color-mix(in srgb, #fff 68%, var(--palette-sidebar)); /* section labels, ≥ 4.5:1 on the sidebar */
   --color-link: var(--palette-accent-ink);
 
   /* Surfaces & borders */
@@ -117,7 +118,7 @@
   /* Cards: the global default for every card (shared .card and card-like panels). Use these, not --color-surface. */
   --color-card: var(--palette-card);
   --color-card-border: var(--palette-card-border);
-  --color-card-inset: var(--palette-card-border); /* bands and panels inside a card: table header rows, summaries */
+  --color-card-inset: color-mix(in srgb, var(--palette-card-border) 55%, var(--palette-card)); /* bands and panels inside a card: table header rows, summaries */
   --color-surface-subtle: color-mix(in srgb, var(--palette-background) 35%, var(--palette-surface)); /* location section */
   --color-surface-hover: color-mix(in srgb, var(--palette-background) 55%, var(--palette-surface));
   --color-surface-raised: var(--palette-surface); /* bordered icon buttons */
@@ -154,22 +155,21 @@
   --color-warning-ink: var(--palette-accent-ink); /* 5.3:1 on its surface */
 
   /* Radius */
-  /* Corners: main frames (cards, panels, tables, sheets) are square; smaller frames inside them
-     (buttons, fields, tiles, banners, tabs) are barely rounded; circles use --radius-full. */
+  /* Corners: main cards 24px (--radius-card), buttons 12px (--radius-button); smaller frames
+     (fields, tiles, banners, tabs) are barely rounded; circles use --radius-full. */
   --radius-sm: 8px;
   --radius-md: 8px;
   --radius-lg: 8px;
   --radius-xl: 0; /* main frames */
   --radius-nav: 16px; /* mobile bottom navigation's top corners (matched reference) */
-  --radius-2xl: 24px; /* the attendance card (שעת כניסה) and mobile navigation items */
+  --radius-2xl: 24px; /* main cards (--radius-card) and mobile navigation items */
   --radius-full: 9999px;
 
   /* Elevation (dark at low alpha) */
   --shadow-xs: 0 1px 2px color-mix(in srgb, var(--palette-ink) 5%, transparent);
   --shadow-sm: 0 1px 2px color-mix(in srgb, var(--palette-ink) 8%, transparent),
     0 4px 12px -6px color-mix(in srgb, var(--palette-ink) 30%, transparent);
-  --shadow-card: 0 1px 2px color-mix(in srgb, var(--palette-ink) 4%, transparent),
-    0 16px 40px -20px color-mix(in srgb, var(--palette-ink) 16%, transparent);
+  --shadow-card: 0 8px 28px rgb(55 45 30 / 0.07); /* main cards: soft, warm, light */
   --shadow-sidebar: none;
   --shadow-drawer: -16px 0 48px -16px color-mix(in srgb, var(--palette-ink) 30%, transparent);
   --shadow-action: 0 2px 4px color-mix(in srgb, var(--palette-ink) 8%, transparent),
@@ -188,8 +188,8 @@
   --control-height-lg: 56px;
   --punch-action-width: 320px; /* desktop punch / state action */
   --state-max-width: 400px; /* work stats and day summary column */
-  --radius-button: var(--radius-lg);
-  --radius-card: var(--radius-button); /* cards round like the buttons */
+  --radius-button: 12px;
+  --radius-card: var(--radius-2xl); /* main cards */
   --icon-size-md: 20px;
   --icon-size-lg: 24px;
 

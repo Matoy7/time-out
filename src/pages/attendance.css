@@ -31,11 +31,6 @@
   border-radius: var(--radius-full);
 }
 
-/* The שעת כניסה card: 24px corners (other cards keep --radius-card). */
-.card.punch-card {
-  border-radius: var(--radius-2xl);
-}
-
 /* Pin badge, details, then the edit button at the row's end — same anatomy as the mobile tile. */
 .location {
   display: flex;

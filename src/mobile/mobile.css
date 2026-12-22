@@ -339,7 +339,7 @@
   /* Tighter end padding: the 48px menu button carries its own touch area. */
   padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
   border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-lg);
   background: var(--color-card);
 }
 
