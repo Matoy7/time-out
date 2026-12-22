@@ -3,6 +3,7 @@ import { Button } from '@/components/ui'
 import { AlertIcon, CheckCircleIcon } from '@/components/icons'
 import { ApprovalBadge } from '@/components/team/ApprovalBadge'
 import { ABSENCE_ICON as ICONS, ABSENCE_LABEL as LABEL } from './absenceTypes'
+import { swayHandlers } from './sway'
 import {
   ABSENCE_TYPES,
   AbsenceError,
@@ -172,7 +173,7 @@ export function AbsenceReport({ layout }: { layout: 'desktop' | 'mobile' }) {
           {ABSENCE_TYPES.map(({ id: value, label }) => {
             const Icon = ICONS[value]
             return (
-              <label key={value} className={`absence-type ${type === value ? 'selected' : ''}`}>
+              <label key={value} className={`absence-type ${type === value ? 'selected' : ''}`} {...swayHandlers(saving)}>
                 <input type="radio" name="absence-type" value={value} checked={type === value} disabled={saving} onChange={() => update({ type: value })} />
                 <span className="absence-type-icon">
                   <Icon size={24} />

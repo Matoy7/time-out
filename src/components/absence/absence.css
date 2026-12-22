@@ -120,39 +120,11 @@
   .absence-type:hover:not(.selected) {
     background: var(--color-accent-tint-hover);
   }
-
-  /* Micro-interaction: on hover the icon tilts and sways gently once, pivoting at its base. */
-  .absence-type:hover:not(:has(input:disabled)) .absence-type-icon {
-    animation: absence-icon-sway 720ms var(--easing) 1;
-  }
 }
 
+/* The icon's hover / tap sway (sway.ts) pivots near its base. */
 .absence-type-icon {
   transform-origin: 50% 85%;
-}
-
-@keyframes absence-icon-sway {
-  0% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-7deg);
-  }
-  50% {
-    transform: rotate(5deg);
-  }
-  75% {
-    transform: rotate(-2deg);
-  }
-  100% {
-    transform: rotate(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .absence-type-icon {
-    animation: none !important;
-  }
 }
 
 .absence-type.selected {
