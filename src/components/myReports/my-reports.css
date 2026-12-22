@@ -61,18 +61,32 @@
   gap: var(--space-2);
 }
 
+/*
+ * KPI cards: warm white (actual hours on a light sage), soft border, 20px corners and a very light
+ * shadow. Label → figure → note, right-aligned; compact, the figure carries the weight.
+ */
 .mr-stat {
+  --kpi-surface: #fffefc;
+  --kpi-border: #e9e1d6;
+  --kpi-label: #668075;
+  --kpi-value: #075642;
+  --kpi-note: #78877f;
+
   display: flex;
-  min-height: 112px;
+  min-height: 0;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-1-5);
-  padding: var(--space-2) var(--space-3);
-  /* Summary cards and the monthly approval: the standard card color, like the attendance card. */
-  border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-card);
-  background: var(--color-card);
-  box-shadow: var(--shadow-card);
+  padding: 14px var(--space-3);
+  border: 1px solid var(--kpi-border);
+  border-radius: 20px;
+  background: var(--kpi-surface);
+  box-shadow: 0 4px 16px rgb(55 45 30 / 0.04);
+}
+
+.mr-stat-green {
+  --kpi-surface: #f0f5f0;
+  --kpi-border: #dde8df;
 }
 
 .mr-stat-copy {
@@ -83,19 +97,25 @@
 }
 
 .mr-stat-label {
-  color: var(--color-text-secondary);
+  color: var(--kpi-label);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
 }
 
 .mr-stat-value {
-  color: var(--color-text);
-  font-size: 32px;
-  font-weight: var(--font-weight-bold);
+  color: var(--kpi-value);
+  font-family: var(--font-sans);
+  font-size: 35px;
+  font-weight: var(--font-weight-extrabold);
   font-variant-numeric: tabular-nums;
-  line-height: 40px;
+  line-height: 38px;
 }
 
 .mr-stat-sub {
-  color: var(--color-text-secondary);
+  color: var(--kpi-note);
+  font-size: 13px;
+  line-height: 18px;
 }
 
 /* ---- Monthly approval ---- */
