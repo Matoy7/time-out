@@ -22,6 +22,7 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+  --font-weight-extrabold: 800; /* sidebar wordmark */
 
   --text-display-size: 88px; /* clock (desktop; mobile overrides below) */
   --text-display-line: 88px;

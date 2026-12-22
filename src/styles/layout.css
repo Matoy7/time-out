@@ -26,6 +26,20 @@
 
 /* Brand, nav icons and profile share one start edge: --space-4 from the sidebar edge. */
 /* Brand at the start (right), theme toggle at the end (left). */
+/* Wordmark: the product name as live text — Heebo ExtraBold 23px, white, natural letter spacing,
+   centered on the clock mark beside it (line box = the mark's 32px height). */
+.sidebar .brand-name {
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 23px;
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--space-4);
+  letter-spacing: normal;
+  translate: 0 -1px; /* Hebrew letters sit low in the line box: optical centre on the clock */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
 .sidebar-header {
   display: flex;
   height: var(--space-10);
