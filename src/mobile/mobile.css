@@ -272,8 +272,9 @@
 }
 
 .m-location .icon-tile {
-  color: var(--color-link);
-  background: var(--color-tint);
+  width: auto; /* the pin as a plain icon, no circle behind it */
+  color: var(--color-pin);
+  background: none;
 }
 
 .m-location {
@@ -452,10 +453,6 @@
   color: var(--color-accent);
 }
 
-.nav-divider-light {
-  border-top-color: var(--color-border);
-}
-
 /* ---- Drawer ---- */
 /* Hidden (incl. its shadow) once the close transition has finished. */
 .drawer-root {
@@ -592,11 +589,3 @@
   background: var(--color-canvas);
 }
 
-.m-app::before {
-  content: '';
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  background: url('../assets/bg/bg-mobile.webp') center / cover no-repeat;
-  pointer-events: none;
-}

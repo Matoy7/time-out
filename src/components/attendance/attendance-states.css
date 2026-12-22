@@ -31,7 +31,6 @@
  */
 .work-stats {
   --work-stats-surface: var(--color-panel);
-  --work-stats-border: var(--color-panel-border);
   --work-stats-divider: var(--color-panel-divider);
   --work-stats-label: var(--color-text-label-green);
   --work-stats-value: var(--color-figure);
@@ -41,7 +40,7 @@
   grid-template-columns: 1fr 1fr;
   margin: 0;
   padding: var(--space-1-5) 0;
-  border: 1px solid var(--work-stats-border);
+  border: 0; /* the tint alone sets it apart; no box inside the card's box */
   border-radius: var(--radius-button);
   background: var(--work-stats-surface);
   box-shadow: none;
@@ -59,13 +58,6 @@
 }
 
 .work-stat-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-0-5);
-  color: var(--work-stats-label);
-}
-
-.work-stat-label svg {
   color: var(--work-stats-label);
 }
 

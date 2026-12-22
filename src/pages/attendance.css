@@ -49,7 +49,6 @@
   --location-title: var(--color-band-title);
   --location-address: var(--color-text-note-green);
   --location-pin: var(--color-pin);
-  --location-pin-surface: var(--color-pin-surface);
 
   padding-block: 20px;
   border-top: 1px solid var(--location-band-border);
@@ -58,7 +57,6 @@
 
 .punch-card .card-footer .location-pin {
   color: var(--location-pin);
-  background: var(--location-pin-surface);
 }
 
 .punch-card .card-footer .location-copy strong {
@@ -96,12 +94,12 @@
   }
 }
 
-/* Location: filled pin and a round edit button, both on soft blue circles. */
+/* Location: the pin as a plain icon (no circle behind it); the edit button keeps its round surface. */
 .location-pin {
-  width: var(--space-6);
+  width: var(--space-3);
   height: var(--space-6);
   color: var(--color-pin);
-  background: var(--color-tint);
+  background: none;
 }
 
 .location-pin svg {

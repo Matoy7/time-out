@@ -78,7 +78,7 @@ export function MobileAttendance() {
         {status === 'working' && firstIn && (
           <WorkStats
             className="m-work-stats"
-            stats={[startStat(firstIn), { label: 'משך זמן עבודה', icon: <ClockIcon size={16} />, ...durationOf(workedMs) }]}
+            stats={[startStat(firstIn), { label: 'משך זמן עבודה', ...durationOf(workedMs) }]}
           />
         )}
       </section>

@@ -48,7 +48,6 @@
   justify-content: space-between;
   gap: var(--space-1);
   padding: 0 var(--space-4);
-  border-bottom: 1px solid var(--color-border-on-dark);
 }
 
 .sidebar-nav {
@@ -84,16 +83,9 @@
   list-style: none;
 }
 
-.nav-divider {
-  height: 0;
-  margin: var(--space-1-5) var(--space-2);
-  /* Width/style only: each tone (.nav-divider-dark / -light) sets the color. */
-  border-width: 1px 0 0;
-  border-style: solid;
-}
-
-.nav-divider-dark {
-  border-top-color: var(--color-border-on-dark);
+/* Sections are separated by space, not lines. */
+.nav-section + .nav-section {
+  margin-top: var(--space-3);
 }
 
 .nav-item {
@@ -205,7 +197,6 @@
   justify-content: space-between;
   gap: var(--space-1-5);
   padding: var(--space-2) var(--space-4);
-  border-top: 1px solid var(--color-border-on-dark);
 }
 
 .profile {
@@ -271,15 +262,7 @@
   margin: 0;
 }
 
-/*
- * App background (every screen): the שיבולת page (--palette-page) — beige organic
- * shapes with thin orange curves at the top-left and bottom-right corners, clean center. The two
- * corner pieces are cut from the dashboard artwork (matted: only shapes and curves are drawn) and
- * laid on its ivory, so they keep their proportions at any window width.
- */
+/* App background: the plain page color, no decorative shapes. */
 .main-content {
-  background:
-    url('../assets/bg/bg-desktop-tl.webp') left top / clamp(150px, 17vw, 260px) auto no-repeat,
-    url('../assets/bg/bg-desktop-br.webp') right bottom / clamp(260px, 30vw, 460px) auto no-repeat,
-    var(--color-canvas-desktop);
+  background: var(--color-canvas-desktop);
 }

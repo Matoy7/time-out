@@ -79,11 +79,11 @@
   justify-content: center;
   gap: var(--space-1);
   padding: var(--space-1-5) var(--space-1);
-  /* Not selected: light orange with an orange outline. Selected: solid orange, white label (below). */
-  border: 1px solid var(--color-choice-border);
+  /* Not selected: a plain choice on the card. Selected: solid orange, white label (below) — the only strong color. */
+  border: 1px solid var(--color-card-border);
   border-radius: var(--radius-lg);
   color: var(--color-text);
-  background: var(--color-accent-tint);
+  background: var(--color-card);
   cursor: pointer;
   transition:
     background-color var(--duration-medium) var(--easing),
@@ -106,7 +106,7 @@
 
 .absence-type-icon {
   display: grid;
-  color: var(--color-choice-icon); /* orange icons */
+  color: var(--color-text-secondary); /* icons take the label's text role */
   transition: color var(--duration-medium) var(--easing);
 }
 
@@ -118,7 +118,7 @@
 
 @media (hover: hover) {
   .absence-type:hover:not(.selected) {
-    background: var(--color-accent-tint-hover);
+    background: var(--color-card-inset);
   }
 }
 
@@ -151,11 +151,6 @@
 }
 
 /* ---- Dates ---- */
-/* Date and notes fields: same light orange as an unselected absence type. */
-.absence-form .field-input {
-  background: var(--color-accent-tint);
-}
-
 .absence-dates {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

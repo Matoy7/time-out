@@ -1,12 +1,10 @@
-import type { ReactNode } from 'react'
 import { formatHoursMinutes, toTimeOfDay } from '@/lib/time'
 import { TimeDisplay } from '@/components/ui'
-import { ClockIcon, LoginIcon } from '@/components/icons'
 import './attendance-states.css'
 
 type Props = { firstIn: Date; now: Date; workedMs: number; titleId: string }
 
-type Stat = { label: string; icon: ReactNode; value: string; dateTime: string }
+type Stat = { label: string; value: string; dateTime: string }
 
 /** Two figures side by side in one tinted panel (start time + a second figure). */
 export function WorkStats({ stats, className = '' }: { stats: [Stat, Stat]; className?: string }) {
@@ -14,10 +12,7 @@ export function WorkStats({ stats, className = '' }: { stats: [Stat, Stat]; clas
     <dl className={`work-stats ${className}`.trim()}>
       {stats.map((s) => (
         <div key={s.label} className="work-stat">
-          <dt className="work-stat-label text-label">
-            {s.icon}
-            {s.label}
-          </dt>
+          <dt className="work-stat-label text-label">{s.label}</dt>
           <dd className="text-value-lg">
             <time dateTime={s.dateTime}>{s.value}</time>
           </dd>
@@ -29,7 +24,6 @@ export function WorkStats({ stats, className = '' }: { stats: [Stat, Stat]; clas
 
 export const startStat = (firstIn: Date): Stat => ({
   label: 'שעת התחלה',
-  icon: <LoginIcon size={16} />,
   value: toTimeOfDay(firstIn),
   dateTime: firstIn.toISOString(),
 })
@@ -41,7 +35,7 @@ export function WorkingStatus({ firstIn, now, workedMs, titleId }: Props) {
   const elapsed = durationOf(workedMs)
   return (
     <div className="working-status">
-      <WorkStats stats={[startStat(firstIn), { label: 'שעה נוכחית', icon: <ClockIcon size={16} />, value: toTimeOfDay(now), dateTime: toTimeOfDay(now) }]} />
+      <WorkStats stats={[startStat(firstIn), { label: 'שעה נוכחית', value: toTimeOfDay(now), dateTime: toTimeOfDay(now) }]} />
 
       <h2 id={titleId} className="elapsed-title text-body text-secondary">
         זמן עבודה עד כה
