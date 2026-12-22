@@ -82,7 +82,6 @@ export function MobileTeamReports() {
             דיווחי עובדים
           </h1>
           <Button
-            variant="secondary"
             className="m-team-export"
             icon={<DownloadIcon />}
             onClick={t.exportCsv}

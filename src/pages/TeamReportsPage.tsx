@@ -58,10 +58,20 @@ export function TeamReportsPage() {
 
   return (
     <div className="page page-wide">
-      <header className="page-header">
+      {/* Title and export on one row: title at the start (right), export at the end (left). */}
+      <header className="page-header team-header">
         <h1 className="text-title" data-page-title tabIndex={-1}>
           דיווחי עובדים
         </h1>
+        <Button
+          className="team-export"
+          icon={<DownloadIcon />}
+          onClick={t.exportCsv}
+          disabled={!t.shownCount}
+          title="הורדת הרשימה המוצגת כקובץ CSV (נפתח ב-Excel)"
+        >
+          ייצוא
+        </Button>
       </header>
 
       <div className="team-toolbar" role="search">
@@ -90,16 +100,6 @@ export function TeamReportsPage() {
         />
         <SelectField label="סטטוס" value={t.status} onChange={(v) => t.setStatus(v as StatusFilter)} options={STATUS_OPTIONS} />
         <MultiSelectField label="סוג בקשה" allLabel="כל סוגי הבקשות" options={TYPE_OPTIONS} selected={t.types} onChange={t.setTypes} />
-        <Button
-          variant="secondary"
-          className="team-export"
-          icon={<DownloadIcon />}
-          onClick={t.exportCsv}
-          disabled={!t.shownCount}
-          title="הורדת הרשימה המוצגת כקובץ CSV (נפתח ב-Excel)"
-        >
-          ייצוא
-        </Button>
       </div>
 
       <div className="team-tabs-row">
