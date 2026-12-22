@@ -25,43 +25,56 @@
   text-align: center;
 }
 
-/* Start / current time: one pastel-blue panel split in two, secondary to the timer below. */
+/*
+ * Start time / second figure: a quiet sage information panel split in two by a hairline —
+ * secondary to the big clock (no shadow, soft colors, compact).
+ */
 .work-stats {
+  --work-stats-surface: #f1f5f0;
+  --work-stats-border: #dfe8df;
+  --work-stats-divider: #dce6dd;
+  --work-stats-label: #668075;
+  --work-stats-value: #075642;
+
   display: grid;
   width: min(var(--state-max-width), 100%);
   grid-template-columns: 1fr 1fr;
   margin: 0;
-  padding: var(--space-2) 0;
-  border: 1px solid var(--color-tint-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-tint);
+  padding: var(--space-1-5) 0;
+  border: 1px solid var(--work-stats-border);
+  border-radius: 12px;
+  background: var(--work-stats-surface);
+  box-shadow: none;
 }
 
 .work-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-0-5);
+  gap: 2px;
 }
 
 .work-stat + .work-stat {
-  border-inline-start: 1px solid var(--color-tint-border);
+  border-inline-start: 1px solid var(--work-stats-divider);
 }
 
 .work-stat-label {
   display: inline-flex;
   align-items: center;
   gap: var(--space-0-5);
-  color: var(--color-text-secondary);
+  color: var(--work-stats-label);
 }
 
 .work-stat-label svg {
-  color: var(--color-link);
+  color: var(--work-stats-label);
 }
 
 .work-stat dd {
   margin: 0;
-  color: var(--color-text);
+  color: var(--work-stats-value);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
 }
 
 .working-status .elapsed-title {
