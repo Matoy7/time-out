@@ -114,6 +114,56 @@ export function MonthlyApproval({
   )
 }
 
+/**
+ * Desktop: the month's approval as a compact control beside the "דיווחים יומיים" title —
+ * "שלח לאישור" while the month can be sent, otherwise its status badge (ממתין לאישור / אושר …).
+ */
+export function MonthlySubmit({ status, canSubmit, onSubmit, sending }: { status: ApprovalStatus | null } & Submission) {
+  if (canSubmit)
+    return (
+      <Button className="mr-submit" icon={<DocumentCheckIcon size={18} />} onClick={onSubmit} loading={sending}>
+        {sending ? 'שולח…' : status === 'rejected' ? 'שליחה מחדש לאישור' : 'שלח לאישור'}
+      </Button>
+    )
+  return (
+    <span className="mr-submit-status">
+      <span className="sr-only">אישור דוח נוכחות חודשי:</span>
+      <ApprovalBadge status={status ?? 'missing'} />
+    </span>
+  )
+}
+
+/** What blocks sending, a failed send, or a manager's reminder — shown under the section title. */
+export function MonthlySubmitNotes({ status, problems = [], sendError, remindedOn }: { status: ApprovalStatus | null; remindedOn?: string } & Submission) {
+  return (
+    <>
+      {(problems.length > 0 || sendError) && (
+        <div className="mr-approval-problems sheet-alert text-label" role="alert">
+          <AlertIcon size={18} />
+          {sendError ? (
+            <span>לא הצלחנו לשלוח את הדוח. לא נשלח דבר — נסו שוב.</span>
+          ) : (
+            <div>
+              <strong>לא ניתן לשלוח את הדוח עדיין:</strong>
+              <ul>
+                {problems.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+      {!status && remindedOn && (
+        <p className="mr-approval-reminder text-caption" role="status">
+          <BellIcon size={16} />
+          <span>המנהל/ת שלח/ה תזכורת להגיש את דוח הנוכחות לחודש זה ({formatDate(remindedOn)}).</span>
+        </p>
+      )}
+    </>
+  )
+}
+
 /** Absence type: orange icon + label. */
 export function AbsenceTypeLabel({ type, tile = false }: { type: AbsenceType; tile?: boolean }) {
   const Icon = ABSENCE_ICON[type]

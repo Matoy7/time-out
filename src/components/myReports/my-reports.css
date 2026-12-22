@@ -450,3 +450,24 @@
   flex: 0 0 auto;
   color: var(--color-accent);
 }
+
+/* Desktop: "דיווחים יומיים" with the month's approval control right beside it. */
+.mr-days-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5) var(--space-2);
+}
+
+.mr-submit {
+  white-space: nowrap;
+}
+
+.mr-submit-status {
+  display: inline-flex;
+}
+
+.mr-section > .mr-approval-problems,
+.mr-section > .mr-approval-reminder {
+  grid-column: auto;
+}

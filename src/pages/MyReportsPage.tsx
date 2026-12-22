@@ -3,7 +3,7 @@ import { useMyReports } from '@/hooks/useMyReports'
 import { navigate } from '@/lib/router'
 import { ChevronDownIcon, PlusIcon } from '@/components/icons'
 import { ApprovalBadge } from '@/components/team/ApprovalBadge'
-import { AbsenceTypeLabel, DayDetails, MonthNav, MonthlyApproval, SummaryCard, absenceDates, dayNote, dayTimes } from '@/components/myReports/parts'
+import { AbsenceTypeLabel, DayDetails, MonthNav, MonthlySubmit, MonthlySubmitNotes, SummaryCard, absenceDates, dayNote, dayTimes } from '@/components/myReports/parts'
 import { formatDate, formatDuration, weekdayLetter } from '@/lib/myReports'
 
 /** הדיווחים שלי — desktop. A month of the user's attendance and absence reports. */
@@ -34,22 +34,15 @@ export function MyReportsPage() {
         <SummaryCard tone="green" label="שעות עבודה בפועל" value={formatDuration(m.workedMs)} sub={`מתוך ${formatDuration(m.targetMs)} שעות תקן`} />
       </div>
 
-      <MonthlyApproval
-        month={m.month}
-        status={m.approval}
-        layout="row"
-        remindedOn={m.remindedOn}
-        canSubmit={m.canSubmit}
-        onSubmit={m.submit}
-        sending={m.sending}
-        problems={m.problems}
-        sendError={m.sendError}
-      />
-
       <section className="mr-section" aria-labelledby="mr-days-title">
-        <h2 id="mr-days-title" className="mr-section-title">
-          דיווחים יומיים
-        </h2>
+        {/* The month's approval sits right beside the title (no separate approval row). */}
+        <div className="mr-days-head">
+          <h2 id="mr-days-title" className="mr-section-title">
+            דיווחים יומיים
+          </h2>
+          <MonthlySubmit status={m.approval} canSubmit={m.canSubmit} onSubmit={m.submit} sending={m.sending} />
+        </div>
+        <MonthlySubmitNotes status={m.approval} problems={m.problems} sendError={m.sendError} remindedOn={m.remindedOn} />
         <div className="mr-card">
           <table className="mr-table">
             <thead>
