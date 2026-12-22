@@ -7,8 +7,8 @@ import { formatMonth, type ApprovalStatus } from '@/lib/teamReports'
 import { dayKey, type Absence, type AbsenceType } from '@/lib/absences'
 import './my-reports.css'
 
-/** "שלח לאישור" before the first send, "עדכן" after it. */
-const submitLabel = (sending: boolean | undefined, submitted: boolean) => (sending ? 'שולח…' : submitted ? 'עדכן' : 'שלח לאישור')
+/** "שליחה לאישור" before the first send, "עדכון" after it. */
+const submitLabel = (sending: boolean | undefined, submitted: boolean) => (sending ? 'שולח…' : submitted ? 'עדכון' : 'שליחה לאישור')
 
 /** The month's status badge; "ממתין לאישור (22.12.2026)" carries the date it was sent. */
 function MonthStatus({ status, submittedAt }: { status: ApprovalStatus | null; submittedAt?: string }) {
@@ -52,7 +52,7 @@ export function SummaryCard({ label, value, sub }: { label: string; value: strin
 }
 
 type Submission = {
-  /** The month is sent from the app: the button is always there ("שלח לאישור", then "עדכן") */
+  /** The month is sent from the app: the button is always there ("שליחה לאישור", then "עדכון") */
   canSubmit?: boolean
   /** When it was last sent (ISO) */
   submittedAt?: string
@@ -63,7 +63,7 @@ type Submission = {
   sendError?: boolean
 }
 
-/** The month's attendance report approval: one status for the whole month, and "שלח לאישור" when it's due. */
+/** The month's attendance report approval: one status for the whole month, and "שליחה לאישור" when it's due. */
 export function MonthlyApproval({
   month,
   status,
@@ -115,12 +115,12 @@ export function MonthlyApproval({
       {!status && remindedOn && (
         <p className="mr-approval-reminder text-caption" role="status">
           <BellIcon size={16} />
-          <span>המנהל/ת שלח/ה תזכורת להגיש את דוח הנוכחות לחודש זה ({formatDate(remindedOn)}).</span>
+          <span>התקבלה תזכורת להגשת דוח הנוכחות לחודש זה ({formatDate(remindedOn)})</span>
         </p>
       )}
       <p className="mr-approval-note text-caption text-secondary">
         <InfoIcon size={16} />
-        <span>האישור מתייחס לדיווח החודשי כולו, ולא לכל יום בנפרד.</span>
+        <span>האישור מתייחס לדיווח החודשי כולו, ולא לכל יום בנפרד</span>
       </p>
     </section>
   )
@@ -128,7 +128,7 @@ export function MonthlyApproval({
 
 /**
  * Desktop: the month's approval beside the "דיווחים יומיים" title — the button is always there for
- * months sent from the app ("שלח לאישור", then "עדכן"), followed by the status once sent
+ * months sent from the app ("שליחה לאישור", then "עדכון"), followed by the status once sent
  * ("ממתין לאישור (22.12.2026)", אושר, נדחה). Older months show their status only.
  */
 export function MonthlySubmit({ status, canSubmit, onSubmit, sending, submittedAt }: { status: ApprovalStatus | null } & Submission) {
@@ -174,7 +174,7 @@ export function MonthlySubmitNotes({ status, problems = [], sendError, remindedO
       {!status && remindedOn && (
         <p className="mr-approval-reminder text-caption" role="status">
           <BellIcon size={16} />
-          <span>המנהל/ת שלח/ה תזכורת להגיש את דוח הנוכחות לחודש זה ({formatDate(remindedOn)}).</span>
+          <span>התקבלה תזכורת להגשת דוח הנוכחות לחודש זה ({formatDate(remindedOn)})</span>
         </p>
       )}
     </>

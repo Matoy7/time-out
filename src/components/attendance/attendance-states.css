@@ -141,7 +141,7 @@
 }
 
 .summary-row-total .summary-value {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
 }
 
 .summary-row-total .icon-tile {

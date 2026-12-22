@@ -189,7 +189,7 @@ function ManualEntryDialog({ action, variant, checkManualTime, manualDates, manu
 
         <div className="sheet-body">
           <p id={`${id}-hint`} className="text-label text-secondary me-hint">
-            {action === 'in' ? 'בחרו את התאריך והשעה שבהם התחלתם לעבוד.' : 'בחרו את התאריך והשעה שבהם סיימתם לעבוד.'}
+            {action === 'in' ? 'בחרו את התאריך והשעה שבהם התחלתם לעבוד' : 'בחרו את התאריך והשעה שבהם סיימתם לעבוד'}
           </p>
 
           <div className="me-fields">

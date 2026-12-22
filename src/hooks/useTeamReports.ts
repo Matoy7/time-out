@@ -38,9 +38,9 @@ export const TYPE_OPTIONS: { value: RequestType; label: string }[] = (['attendan
 
 /** Empty-state line when a tab has nothing this month (no filters applied). */
 export const EMPTY_TAB_MESSAGE: Record<TeamTab, string> = {
-  pending: 'אין בקשות שממתינות לאישור בחודש זה.',
-  processed: 'עדיין לא טופלו בקשות בחודש זה.',
-  missing: 'כל העובדים הגישו את דוח הנוכחות לחודש זה.',
+  pending: 'אין בקשות שממתינות לאישור בחודש זה',
+  processed: 'עדיין לא טופלו בקשות בחודש זה',
+  missing: 'כל העובדים הגישו את דוח הנוכחות לחודש זה',
 }
 export const ALL_DEPARTMENTS = 'all'
 

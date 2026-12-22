@@ -180,7 +180,7 @@ export function TeamReportsPage() {
                   <tr>
                     <td colSpan={6} className="team-empty">
                       <strong className="text-body">{t.filtersActive ? 'לא נמצאו עובדים' : 'אין דוחות חסרים'}</strong>
-                      <span className="text-label text-tertiary">{t.filtersActive ? 'נסו לשנות את החיפוש או את הסינון.' : EMPTY_TAB_MESSAGE.missing}</span>
+                      <span className="text-label text-tertiary">{t.filtersActive ? 'נסו לשנות את החיפוש או את הסינון' : EMPTY_TAB_MESSAGE.missing}</span>
                     </td>
                   </tr>
                 )}
@@ -255,7 +255,7 @@ export function TeamReportsPage() {
                   <tr>
                     <td colSpan={showStatus ? 7 : 6} className="team-empty">
                       <strong className="text-body">לא נמצאו עובדים</strong>
-                      <span className="text-label text-tertiary">{!t.filtersActive ? EMPTY_TAB_MESSAGE[t.tab] : 'נסו לשנות את החיפוש או את הסינון.'}</span>
+                      <span className="text-label text-tertiary">{!t.filtersActive ? EMPTY_TAB_MESSAGE[t.tab] : 'נסו לשנות את החיפוש או את הסינון'}</span>
                     </td>
                   </tr>
                 )}

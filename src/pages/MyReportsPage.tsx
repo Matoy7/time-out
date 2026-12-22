@@ -99,7 +99,7 @@ export function MyReportsPage() {
               {m.rows.length === 0 && (
                 <tr>
                   <td colSpan={7} className="mr-empty">
-                    אין דיווחי נוכחות בחודש זה.
+                    אין דיווחי נוכחות בחודש זה
                   </td>
                 </tr>
               )}
@@ -144,7 +144,7 @@ export function MyReportsPage() {
               {m.absences.length === 0 && (
                 <tr>
                   <td colSpan={4} className="mr-empty">
-                    אין דיווחי היעדרות בחודש זה.
+                    אין דיווחי היעדרות בחודש זה
                   </td>
                 </tr>
               )}

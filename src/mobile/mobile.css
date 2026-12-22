@@ -161,8 +161,8 @@
  */
 
 /*
- * Attendance action orb (דווח כניסה / דווח יציאה): the mobile counterpart of the desktop punch
- * button — a royal-blue disc with a soft glow, the action icon above the label.
+ * Attendance action orb (דיווח כניסה / דיווח יציאה): the mobile counterpart of the desktop punch
+ * button — a flat green disc, the action icon above the label.
  */
 .punch-orb {
   display: grid;
@@ -175,12 +175,11 @@
   border: 0;
   border-radius: var(--radius-full);
   color: var(--color-text-on-dark);
-  position: relative; /* anchors the pulse rings */
   background: var(--orb-fill);
-  box-shadow: none; /* flat: the pulse rings replace the glow */
+  box-shadow: none; /* flat, no glow */
   font-family: inherit;
   font-size: var(--text-title-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--text-title-line);
   cursor: pointer;
   transition:
@@ -234,60 +233,6 @@
 .punch-orb.is-loading {
   cursor: progress;
   opacity: 0.9;
-}
-
-/*
- * Pulse (דווח כניסה and דווח יציאה): two soft green discs grow out from behind the orb and fade, half a cycle
- * apart. Only the rings move — the button keeps its size and position. They sit behind the orb
- * (the attendance section is their stacking context), ignore taps and take no layout. They reach 10% of the orb's size
- * past its edge (15–21px), but never more than the gap around it, so they don't touch the clock, the
- * working status or the manual-entry link on any screen.
- */
-.m-punch-card {
-  isolation: isolate;
-}
-
-.m-punch-actions .punch-orb:not(:disabled)::before,
-.m-punch-actions .punch-orb:not(:disabled)::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--orb-pulse-color, var(--color-primary-action));
-  content: '';
-  opacity: 0;
-  pointer-events: none;
-  animation: orb-pulse 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
-}
-
-.m-punch-actions .punch-orb:not(:disabled)::after {
-  animation-delay: 1.4s;
-}
-
-/* Transform and opacity only, so the ring runs on the compositor (no layout per frame).
-   1.15 ≈ 13–16px of reach on a 180–210px orb, inside the gap around it. */
-@keyframes orb-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.22;
-  }
-  100% {
-    transform: scale(1.15);
-    opacity: 0;
-  }
-}
-
-/* Steady while sending, and no continuous motion when reduced motion is requested. */
-.m-punch-actions .punch-orb.is-loading::before,
-.m-punch-actions .punch-orb.is-loading::after {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .m-punch-actions .punch-orb:not(:disabled)::before,
-  .m-punch-actions .punch-orb:not(:disabled)::after {
-    animation: none;
-  }
 }
 
 /* Flat rounded actions on mobile: no shadows on buttons (focus rings use outlines, unaffected). */

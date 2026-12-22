@@ -8,7 +8,7 @@
 .request-type {
   --type-hue: var(--palette-accent);
   display: inline-flex;
-  height: 26px;
+  height: 28px;
   flex: 0 0 auto;
   align-items: center;
   gap: var(--space-0-5);

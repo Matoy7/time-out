@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * Monthly attendance reports submitted for manager approval from הדיווחים שלי ("שלח לאישור").
+ * Monthly attendance reports submitted for manager approval from הדיווחים שלי ("שליחה לאישור").
  *
  * The signed-in user's monthly report from APP_SUBMISSION_FROM on is submitted through the app;
  * earlier months keep their demo history (lib/teamReports.ts). Saved in this browser's

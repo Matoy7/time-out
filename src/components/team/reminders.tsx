@@ -97,7 +97,7 @@ export function RemindAll({ actions, rows, month, variant }: { actions: ReturnTy
           <p>
             לשלוח תזכורת להגשת דוח הנוכחות של <strong>{formatMonth(month)}</strong> ל-<strong>{rows.length} עובדים</strong> שטרם הגישו?
           </p>
-          <p className="text-label text-secondary">התזכורת תופיע לכל עובד כהתראה באפליקציה עד שיגיש את הדוח.</p>
+          <p className="text-label text-secondary">התזכורת תופיע כהתראה באפליקציה עד להגשת הדוח</p>
         </ConfirmDialog>
       )}
     </>

@@ -38,7 +38,7 @@ export function MobileAttendance() {
               <TimeDisplay className="m-clock" value={time} dateTime={time} />
               <div className="m-punch-actions">
                 <PunchButton onClick={clockIn} loading={pending === 'in'} icon={<LoginIcon size={52} strokeWidth={1.5} />}>
-                  {pending === 'in' ? 'מדווח…' : 'דווח כניסה'}
+                  {pending === 'in' ? 'מדווח…' : 'דיווח כניסה'}
                 </PunchButton>
                 <ManualEntry action="in" variant="drawer" className="m-manual-entry" icon={<KeyboardIcon />} disabled={pending !== null} {...manual} />
               </div>
@@ -54,7 +54,7 @@ export function MobileAttendance() {
               <TimeDisplay className="m-clock" value={time} dateTime={time} />
               <div className="m-punch-actions">
                 <PunchButton onClick={clockOut} loading={pending === 'out'} icon={<LogoutIcon size={52} strokeWidth={1.5} />}>
-                  {pending === 'out' ? 'מדווח…' : 'דווח יציאה'}
+                  {pending === 'out' ? 'מדווח…' : 'דיווח יציאה'}
                 </PunchButton>
                 <ManualEntry action="out" variant="drawer" className="m-manual-entry" icon={<KeyboardIcon />} disabled={pending !== null} {...manual} />
               </div>

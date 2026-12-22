@@ -1,5 +1,4 @@
-import { formatLongDate, greetingFor, toTimeOfDay } from '@/lib/time'
-import { USER } from '@/lib/profile'
+import { formatLongDate, toTimeOfDay } from '@/lib/time'
 import { useAttendanceFlow } from '@/hooks/useAttendanceFlow'
 import { Button, Card, CardBody, CardFooter, TimeDisplay } from '@/components/ui'
 import { ClockIcon, LogoutIcon } from '@/components/icons'
@@ -25,7 +24,7 @@ export function AttendancePage() {
       <header className="page-header">
         <p className="text-body-lg text-secondary">{formatLongDate(now)}</p>
         <h1 className="text-title" data-page-title tabIndex={-1}>
-          {greetingFor(now)}, {USER.firstName}
+          דיווח נוכחות
         </h1>
       </header>
 
@@ -48,7 +47,7 @@ export function AttendancePage() {
                   loading={pending === 'in'}
                   icon={<ClockIcon strokeWidth={1.8} />}
                 >
-                  {pending === 'in' ? 'מדווח כניסה…' : 'דווח כניסה'}
+                  {pending === 'in' ? 'מדווח כניסה…' : 'דיווח כניסה'}
                 </Button>
                 <ManualEntry action="in" variant="modal" className="manual-entry text-body" disabled={busy} {...manual} />
               </>
@@ -64,7 +63,7 @@ export function AttendancePage() {
                   loading={pending === 'out'}
                   icon={<LogoutIcon strokeWidth={1.8} />}
                 >
-                  {pending === 'out' ? 'מדווח יציאה…' : 'דווח יציאה'}
+                  {pending === 'out' ? 'מדווח יציאה…' : 'דיווח יציאה'}
                 </Button>
                 <ManualEntry action="out" variant="modal" className="manual-entry text-body" disabled={busy} {...manual} />
               </>

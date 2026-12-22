@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode; icon?: ReactNode; loading?: boolean }
 
 /**
- * Mobile attendance action (דווח כניסה / דווח יציאה): the round royal-blue "orb" with an icon
+ * Mobile attendance action (דיווח כניסה / דיווח יציאה): the round green "orb" with an icon
  * above the label (styles: .punch-orb in mobile.css). While loading, a spinner replaces the icon.
  */
 export function PunchButton({ className = '', children, icon, type = 'button', loading = false, disabled, ...rest }: Props) {

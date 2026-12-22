@@ -29,7 +29,7 @@
   --text-display-tracking: -0.02em;
   --text-title-size: 30px; /* page title */
   --text-title-line: 40px;
-  --text-title-tracking: -0.015em;
+  --text-title-tracking: 0; /* Hebrew interface text: no tracking */
   --text-heading-lg-size: 24px; /* prominent action label */
   --text-heading-lg-line: 32px;
   --text-heading-size: 18px; /* card / section heading */
@@ -74,10 +74,9 @@
   /* Derived anchors */
   --palette-accent-ink: color-mix(in srgb, var(--palette-accent) 55%, #000); /* orange as text (≥ 5.3:1 on cream) */
 
-  /* Mobile attendance orb (דווח כניסה / יציאה): green disc, lit top-left, soft green glow.
+  /* Mobile attendance orb (דיווח כניסה / יציאה): green disc, a tone shift within the one green.
      Off-white label ≥ 5.2:1 on its lightest part. */
   --orb-fill: linear-gradient(150deg, color-mix(in srgb, var(--palette-primary) 78%, var(--palette-surface)) 0%, var(--palette-primary) 55%, var(--palette-ink) 100%);
-  --orb-glow: 0 0 28px 4px color-mix(in srgb, var(--palette-primary) 22%, transparent), 0 14px 26px -14px color-mix(in srgb, var(--palette-primary) 70%, transparent);
 
   /* Mobile "הכנסה ידנית של שעה": outlined pill — orange as a secondary action */
   --color-outline-action-ink: var(--palette-accent-ink);

@@ -118,7 +118,7 @@ export function MobileMyReports() {
                 )}
               </>
             ) : (
-              <p className="mr-empty">אין דיווחי נוכחות בחודש זה.</p>
+              <p className="mr-empty">אין דיווחי נוכחות בחודש זה</p>
             )}
           </div>
         </section>
@@ -148,7 +148,7 @@ export function MobileMyReports() {
               ))}
             </ul>
           ) : (
-            <p className="mr-card mr-empty">אין דיווחי היעדרות בחודש זה.</p>
+            <p className="mr-card mr-empty">אין דיווחי היעדרות בחודש זה</p>
           )}
         </section>
       </div>

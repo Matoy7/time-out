@@ -11,7 +11,7 @@
 
 .text-title {
   font-size: var(--text-title-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--text-title-line);
   letter-spacing: var(--text-title-tracking);
 }
@@ -286,7 +286,7 @@
   gap: var(--space-1-5);
   text-decoration: none;
   font-size: var(--text-heading-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--text-heading-line);
   white-space: nowrap;
 }

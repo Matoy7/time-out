@@ -9,7 +9,7 @@ export function AbsencePage() {
         <h1 className="text-title" data-page-title tabIndex={-1}>
           דיווח היעדרות
         </h1>
-        <p className="text-body-lg text-secondary">היעדרות של ימים מלאים. הדיווח יועבר לאישור המנהל/ת.</p>
+        <p className="text-body-lg text-secondary">היעדרות של ימים מלאים. הדיווח יועבר לאישור.</p>
       </header>
 
       <Card className="absence-card">

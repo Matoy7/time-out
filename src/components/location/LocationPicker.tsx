@@ -117,11 +117,11 @@ export function LocationPicker({ sessionToken, selected, onSelect, autoFocus, di
     : status === 'loading'
       ? 'מחפש…'
       : status === 'error'
-        ? 'החיפוש נכשל.'
+        ? 'החיפוש נכשל'
         : status === 'ready' && listVisible
           ? results.length
             ? `נמצאו ${results.length} תוצאות. השתמשו בחצים לבחירה.`
-            : 'לא נמצאו תוצאות.'
+            : 'לא נמצאו תוצאות'
           : ''
 
   return (

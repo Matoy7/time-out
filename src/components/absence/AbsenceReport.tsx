@@ -126,7 +126,7 @@ export function AbsenceReport({ layout }: { layout: 'desktop' | 'mobile' }) {
           <h2 className="text-heading" tabIndex={-1} data-sent-title>
             הדיווח נשלח
           </h2>
-          <p className="text-label text-secondary">הדיווח הועבר לאישור המנהל/ת. הסטטוס מתעדכן כאן ובדיווחים שלי.</p>
+          <p className="text-label text-secondary">הדיווח הועבר לאישור. הסטטוס מתעדכן כאן ובדיווחים שלי.</p>
         </div>
         <dl className="absence-summary">
           <div>
@@ -238,7 +238,7 @@ export function AbsenceReport({ layout }: { layout: 'desktop' | 'mobile' }) {
           </Button>
         )}
         <Button type="submit" size="lg" className="absence-action absence-submit" loading={saving}>
-          {saving ? 'שולח…' : 'שלח דיווח'}
+          {saving ? 'שולח…' : 'שליחת הדיווח'}
         </Button>
       </div>
     </form>
