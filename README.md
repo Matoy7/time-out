@@ -1,6 +1,6 @@
 # טיים אאוט
 
-(Repository: `smarti-attendance`; the package id stays `smartime`.)
+(Repository: [`Matoy7/time-out`](https://github.com/Matoy7/time-out) · live at https://matoy7.github.io/time-out/.)
 
 Hebrew RTL attendance management web app (React 19 + Vite 8 + Tailwind v4), built from the Figma Make desktop export.
 
@@ -49,7 +49,7 @@ pnpm build      # -> dist/
 ```
 
 Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`
-(the build uses a relative base, so it works under `/smarti-attendance/`).
+(the build uses a relative base, so it works under `/time-out/`).
 
 ## Design system
 
@@ -62,7 +62,7 @@ Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `mai
 - `src/styles/layout.css` — desktop shell (RTL sidebar with profile pinned to the bottom, content column)
 - Light / dark theme: `:root[data-theme='dark']` in `tokens.css` overrides color roles only; `src/lib/theme.ts` + `useTheme` + `ThemeToggle`
   (desktop: sidebar header; mobile: top bar). Follows the OS setting until the user toggles; the choice is kept in `localStorage`
-  (`smartime.theme`) and an inline script in `index.html` applies it before first paint.
+  (`time-out.theme`) and an inline script in `index.html` applies it before first paint.
 - Palette (`src/styles/tokens.css`): primary deep forest green `#064E40` (primary buttons, active states, key UI), accent warm
   orange `#F4A340` (secondary actions, highlights, icons, selected navigation, logo), background warm cream `#F7F3ED`, cards
   off-white `#FFFCF7`. Every other color is a tint/shade of these (`color-mix`); the only extra hue is the error/rejected red.

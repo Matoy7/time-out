@@ -17,7 +17,7 @@ provider details. Only origins in `ALLOWED_ORIGINS` get CORS access.
    - `npx wrangler login`
    - `npx wrangler secret put GOOGLE_PLACES_API_KEY` (paste the key)
    - adjust `ALLOWED_ORIGINS` in `wrangler.toml` if the site moves, then `npx wrangler deploy`
-   - note the Worker URL, e.g. `https://smarti-time-places.<account>.workers.dev`
+   - note the Worker URL, e.g. `https://time-out-places.<account>.workers.dev`
 3. **GitHub**: repo → Settings → Secrets and variables → Actions → **Variables** → add
    `PLACES_PROXY_URL` = the Worker URL. It is public, so a variable (not a secret) is correct.
    The deploy workflow passes it to the build as `VITE_PLACES_PROXY_URL`; re-run the workflow.

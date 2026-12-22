@@ -11,7 +11,7 @@ import { useSyncExternalStore } from 'react'
 export type Reminder = { sentAt: string } // ISO timestamp of the latest reminder
 type Reminders = Readonly<Record<string, Reminder>> // "YYYY-MM:employeeId" → reminder
 
-const STORAGE_KEY = 'smartime.reminders.v1'
+const STORAGE_KEY = 'time-out.reminders.v1'
 const key = (month: string, employeeId: string) => `${month}:${employeeId}`
 
 function read(): Reminders {

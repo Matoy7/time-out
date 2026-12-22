@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     // Relative base so the same build works at any sub-path (GitHub Pages serves
-    // the app from /smarti-attendance/). Routing is hash-based, so the document
+    // the app from /time-out/). Routing is hash-based, so the document
     // path never changes and relative asset URLs always resolve.
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : './',
     build: {

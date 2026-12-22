@@ -5,9 +5,9 @@
  */
 export type Theme = 'light' | 'dark'
 
-export const THEME_KEY = 'smartime.theme'
+export const THEME_KEY = 'time-out.theme'
 const DARK_QUERY = '(prefers-color-scheme: dark)'
-const CHANGE_EVENT = 'smartime:themechange'
+const CHANGE_EVENT = 'time-out:themechange'
 /** Browser UI color (mobile address bar) per theme: the canvas color. */
 const META_COLOR: Record<Theme, string> = { light: '#ece3d3', dark: '#021713' }
 

@@ -13,7 +13,7 @@ export const APP_SUBMISSION_FROM = '2026-10'
 
 export type MonthlySubmission = { id: string; employeeId: string; month: string; submittedAt: string }
 
-const STORAGE_KEY = 'smartime.monthly-reports.v1'
+const STORAGE_KEY = 'time-out.monthly-reports.v1'
 
 function read(): MonthlySubmission[] {
   try {

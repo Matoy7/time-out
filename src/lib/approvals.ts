@@ -11,7 +11,7 @@ import { getSubmissions, latestSubmission, type MonthlySubmission } from './mont
  */
 type Decisions = Readonly<Record<string, ApprovalStatus>> // "YYYY-MM:requestId" → status
 
-const STORAGE_KEY = 'smartime.decisions.v1'
+const STORAGE_KEY = 'time-out.decisions.v1'
 
 function read(): Decisions {
   try {

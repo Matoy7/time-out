@@ -12,8 +12,8 @@ export type WorkLocation = {
   placeId?: string
 }
 
-const KEY = 'smartime.location.v1'
-const CHANGE_EVENT = 'smartime:locationchange'
+const KEY = 'time-out.location.v1'
+const CHANGE_EVENT = 'time-out:locationchange'
 const DEFAULT: WorkLocation = { name: LOCATION.name, address: LOCATION.address }
 
 let cacheRaw: string | null | undefined

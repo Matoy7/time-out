@@ -29,7 +29,7 @@ export type Absence = {
 export type AbsenceInput = { type: AbsenceType | null; from: string; to: string; note: string }
 export type AbsenceErrors = { type?: string; from?: string; to?: string; note?: string }
 
-const STORAGE_KEY = 'smartime.absences.v1'
+const STORAGE_KEY = 'time-out.absences.v1'
 export const NOTE_MAX = 300
 /** How far back / ahead an absence may be reported. */
 const PAST_DAYS = 60

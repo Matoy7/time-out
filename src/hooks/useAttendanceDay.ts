@@ -23,10 +23,10 @@ type DayRecord = {
   summaryDismissed?: boolean
 }
 
-const STORAGE_KEY = 'smartime.day.v1'
+const STORAGE_KEY = 'time-out.day.v1'
 /** Earlier days, kept when a new day starts: { 'YYYY-MM-DD': sessions } (הדיווחים שלי reads them). */
-const ARCHIVE_KEY = 'smartime.days.v1'
-const LEGACY_KEY = 'smartime.clockedInAt' // single open clock-in from the first version
+const ARCHIVE_KEY = 'time-out.days.v1'
+const LEGACY_KEY = 'time-out.clockedInAt' // single open clock-in from the first version
 
 export const dayKey = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
