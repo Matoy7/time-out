@@ -40,7 +40,7 @@ export function MyReportsPage() {
           <h2 id="mr-days-title" className="mr-section-title">
             דיווחים יומיים
           </h2>
-          <MonthlySubmit status={m.approval} canSubmit={m.canSubmit} onSubmit={m.submit} sending={m.sending} />
+          <MonthlySubmit status={m.approval} canSubmit={m.canSubmit} onSubmit={m.submit} sending={m.sending} submittedAt={m.submittedAt} />
         </div>
         <MonthlySubmitNotes status={m.approval} problems={m.problems} sendError={m.sendError} remindedOn={m.remindedOn} />
         <div className="mr-card">

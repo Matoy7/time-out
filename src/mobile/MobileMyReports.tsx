@@ -47,6 +47,7 @@ export function MobileMyReports() {
           sending={m.sending}
           problems={m.problems}
           sendError={m.sendError}
+          submittedAt={m.submittedAt}
         />
 
         <section className="m-mr-section" aria-labelledby="m-mr-days">

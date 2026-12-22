@@ -5,7 +5,7 @@ import { dayKey, useAbsences } from '@/lib/absences'
 import { reminderFor, useReminders } from '@/lib/reminders'
 import { absenceStatus, monthlyAttendanceStatus, useDecisions } from '@/lib/approvals'
 import { buildMonth, submissionProblems } from '@/lib/myReports'
-import { saveSubmission, submitsInApp, useMonthlySubmissions } from '@/lib/monthlySubmissions'
+import { latestSubmission, saveSubmission, submitsInApp, useMonthlySubmissions } from '@/lib/monthlySubmissions'
 import { monthKey, recentMonths } from '@/lib/teamReports'
 import { USER } from '@/lib/profile'
 
@@ -57,8 +57,12 @@ export function useMyReports(user = USER) {
 
   const index = months.indexOf(month)
   const approval = monthlyAttendanceStatus(user.employeeId, month, decisions, submissions)
-  /** "שלח לאישור" applies to months the user submits in the app, while not yet submitted (or rejected). */
-  const canSubmit = submitsInApp(user.employeeId, month, user.employeeId) && (approval === null || approval === 'rejected')
+  /**
+   * Months the user submits in the app can always be sent: "שלח לאישור" the first time, then "עדכן"
+   * (sends the month again — the manager gets the latest version, pending approval).
+   */
+  const canSubmit = submitsInApp(user.employeeId, month, user.employeeId)
+  const submittedAt = latestSubmission(submissions, user.employeeId, month)?.submittedAt
 
   // Messages belong to the month they were about.
   useEffect(() => {
@@ -95,6 +99,8 @@ export function useMyReports(user = USER) {
     toCurrent: () => setMonth(months[0]),
     approval,
     canSubmit,
+    /** When this month was last sent from the app (ISO), if it was */
+    submittedAt,
     submit,
     sending,
     problems,

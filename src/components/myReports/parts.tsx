@@ -4,8 +4,17 @@ import { ApprovalBadge } from '@/components/team/ApprovalBadge'
 import { ABSENCE_ICON, ABSENCE_LABEL } from '@/components/absence/absenceTypes'
 import { formatDate, formatDuration, timeOf, type DayRow } from '@/lib/myReports'
 import { formatMonth, type ApprovalStatus } from '@/lib/teamReports'
-import type { Absence, AbsenceType } from '@/lib/absences'
+import { dayKey, type Absence, type AbsenceType } from '@/lib/absences'
 import './my-reports.css'
+
+/** "שלח לאישור" before the first send, "עדכן" after it. */
+const submitLabel = (sending: boolean | undefined, submitted: boolean) => (sending ? 'שולח…' : submitted ? 'עדכן' : 'שלח לאישור')
+
+/** The month's status badge; "ממתין לאישור (22.12.2026)" carries the date it was sent. */
+function MonthStatus({ status, submittedAt }: { status: ApprovalStatus | null; submittedAt?: string }) {
+  const sentOn = status === 'pending' && submittedAt ? formatDate(dayKey(new Date(submittedAt))) : undefined
+  return <ApprovalBadge status={status ?? 'missing'} detail={sentOn} />
+}
 
 /** "19.10.2026 – 20.10.2026", or one date for a one-day absence. */
 export const absenceDates = (a: Pick<Absence, 'from' | 'to'>) => (a.from === a.to ? formatDate(a.from) : `${formatDate(a.from)} – ${formatDate(a.to)}`)
@@ -43,8 +52,10 @@ export function SummaryCard({ tone, label, value, sub }: { tone: 'green' | 'warm
 }
 
 type Submission = {
-  /** The month can be sent for approval now (not yet submitted, or rejected) */
+  /** The month is sent from the app: the button is always there ("שלח לאישור", then "עדכן") */
   canSubmit?: boolean
+  /** When it was last sent (ISO) */
+  submittedAt?: string
   onSubmit?: () => void
   sending?: boolean
   /** What must be fixed before sending (shown after a send attempt) */
@@ -63,6 +74,7 @@ export function MonthlyApproval({
   sending,
   problems = [],
   sendError,
+  submittedAt,
 }: { month: string; status: ApprovalStatus | null; layout: 'row' | 'stack'; remindedOn?: string } & Submission) {
   return (
     <section className={`mr-approval mr-approval-${layout}`} aria-labelledby="mr-approval-title">
@@ -76,11 +88,11 @@ export function MonthlyApproval({
         <span className="text-caption text-secondary">{formatMonth(month)}</span>
       </div>
       <span className="mr-approval-status" aria-live="polite">
-        {status ? <ApprovalBadge status={status} /> : <ApprovalBadge status="missing" />}
+        <MonthStatus status={status} submittedAt={submittedAt} />
       </span>
       {canSubmit && (
         <Button className="mr-approval-submit" icon={<DocumentCheckIcon size={18} />} onClick={onSubmit} loading={sending}>
-          {sending ? 'שולח…' : status === 'rejected' ? 'שליחה מחדש לאישור' : 'שלח לאישור'}
+          {submitLabel(sending, Boolean(submittedAt))}
         </Button>
       )}
       {(problems.length > 0 || sendError) && (
@@ -115,21 +127,26 @@ export function MonthlyApproval({
 }
 
 /**
- * Desktop: the month's approval as a compact control beside the "דיווחים יומיים" title —
- * "שלח לאישור" while the month can be sent, otherwise its status badge (ממתין לאישור / אושר …).
+ * Desktop: the month's approval beside the "דיווחים יומיים" title — the button is always there for
+ * months sent from the app ("שלח לאישור", then "עדכן"), followed by the status once sent
+ * ("ממתין לאישור (22.12.2026)", אושר, נדחה). Older months show their status only.
  */
-export function MonthlySubmit({ status, canSubmit, onSubmit, sending }: { status: ApprovalStatus | null } & Submission) {
-  if (canSubmit)
-    return (
-      <Button className="mr-submit" icon={<DocumentCheckIcon size={18} />} onClick={onSubmit} loading={sending}>
-        {sending ? 'שולח…' : status === 'rejected' ? 'שליחה מחדש לאישור' : 'שלח לאישור'}
-      </Button>
-    )
+export function MonthlySubmit({ status, canSubmit, onSubmit, sending, submittedAt }: { status: ApprovalStatus | null } & Submission) {
+  const showStatus = !canSubmit || Boolean(status)
   return (
-    <span className="mr-submit-status">
-      <span className="sr-only">אישור דוח נוכחות חודשי:</span>
-      <ApprovalBadge status={status ?? 'missing'} />
-    </span>
+    <>
+      {canSubmit && (
+        <Button className="mr-submit" icon={<DocumentCheckIcon size={18} />} onClick={onSubmit} loading={sending}>
+          {submitLabel(sending, Boolean(submittedAt))}
+        </Button>
+      )}
+      {showStatus && (
+        <span className="mr-submit-status" aria-live="polite">
+          <span className="sr-only">אישור דוח נוכחות חודשי:</span>
+          <MonthStatus status={status} submittedAt={submittedAt} />
+        </span>
+      )}
+    </>
   )
 }
 

@@ -12,12 +12,13 @@ const LABEL: Record<BadgeStatus, string> = { ...APPROVAL_LABEL, missing: 'טרם
  * Manager approval status: אושר / ממתין לאישור / נדחה, plus טרם הוגש (neutral) for a report not
  * submitted yet. Icon + color + text, never color alone.
  */
-export function ApprovalBadge({ status }: { status: BadgeStatus }) {
+export function ApprovalBadge({ status, detail }: { status: BadgeStatus; /** shown in parentheses after the label, e.g. a date */ detail?: string }) {
   const Icon = ICON[status]
   return (
     <span className={`approval approval-${status}`}>
       <Icon size={14} strokeWidth={2} />
       {LABEL[status]}
+      {detail && <span className="approval-detail">({detail})</span>}
     </span>
   )
 }

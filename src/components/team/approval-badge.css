@@ -55,3 +55,9 @@
 .approval-missing svg {
   color: var(--color-text-tertiary);
 }
+
+/* Optional detail after the label, e.g. "ממתין לאישור (22.12.2026)" */
+.approval-detail {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-regular);
+}
