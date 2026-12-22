@@ -40,8 +40,8 @@
 
 /*
  * Location row at the bottom of the attendance card: a quiet warm band, set apart from the white
- * action area by its tint and a hairline. Not a button: no hover, no shadow. The card's
- * overflow: hidden keeps the band inside its rounded corners.
+ * action area by its tint and a hairline. The whole band opens the location editor (see below).
+ * The card's overflow: hidden keeps the band inside its rounded corners.
  */
 .punch-card .card-footer {
   --location-band: #f5f0e7;
@@ -67,6 +67,33 @@
 
 .punch-card .card-footer .location-copy > :not(strong) {
   color: var(--location-address);
+}
+
+/*
+ * The whole band is clickable: the edit button's hit area is stretched over the footer, so a click
+ * anywhere on the row is a click on "שינוי מיקום" (same dialog, same focus return). Keyboard and
+ * screen readers still meet the one button; its focus ring stays on the pencil.
+ */
+.punch-card .card-footer {
+  position: relative;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing);
+}
+
+.punch-card .card-footer .location-edit {
+  position: static;
+}
+
+.punch-card .card-footer .location-edit::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+@media (hover: hover) {
+  .punch-card .card-footer:hover {
+    background: color-mix(in srgb, var(--location-band-border) 45%, var(--location-band));
+  }
 }
 
 /* Location: filled pin and a round edit button, both on soft blue circles. */
