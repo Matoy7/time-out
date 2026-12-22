@@ -60,6 +60,16 @@
   --palette-danger: #e5675b; /* errors and rejected reports only */
   --palette-card: #fffefc; /* card background: every main card in the app */
   --palette-card-border: #e9dccb; /* card border */
+  --palette-sage: #f1f5f0; /* quiet information panels (times, summary) */
+  --palette-sage-border: #dfe8df;
+  --palette-sage-divider: #dce6dd;
+  --palette-figure: #075642; /* figures inside information panels */
+  --palette-label-green: #58705f; /* panel labels: ≥ 4.5:1 on card, sage and the location band */
+  --palette-note-green: #5f6e67; /* supporting notes and addresses: ≥ 4.5:1 on card, sage and band */
+  --palette-band: #f5f0e7; /* location band on the attendance card */
+  --palette-band-border: #e5d8c5;
+  --palette-band-title: #245b4b;
+  --palette-pin: #b18b50;
 
   /* Derived anchors */
   --palette-accent-ink: color-mix(in srgb, var(--palette-accent) 55%, #000); /* orange as text (≥ 5.3:1 on cream) */
@@ -75,7 +85,7 @@
 
   /* Primary (green) and navigation roles */
   --color-sidebar: var(--palette-sidebar); /* desktop sidebar */
-  --color-sidebar-active: color-mix(in srgb, var(--palette-accent) 24%, var(--palette-sidebar)); /* selected nav item: soft olive green, gold indicator */
+  --color-sidebar-active: color-mix(in srgb, var(--palette-accent) 24%, var(--palette-sidebar)); /* selected nav item: soft olive tint, gold icon */
   --color-primary-action: var(--palette-primary);
   --color-primary-action-hover: color-mix(in srgb, var(--palette-primary) 88%, #000); /* a little darker */
   --color-icon-tile-ink: var(--palette-ink); /* icon inside IconTile */
@@ -104,15 +114,26 @@
 
   /* Text (ink over surface; all ≥ 4.5:1 on surface, background and tints) */
   --color-text: var(--palette-ink);
-  --color-text-secondary: color-mix(in srgb, var(--palette-ink) 78%, var(--palette-surface));
-  --color-text-tertiary: color-mix(in srgb, var(--palette-ink) 76%, var(--palette-surface)); /* ≥ 4.5:1 on the שיבולת page too */
+  --color-text-secondary: color-mix(in srgb, var(--palette-ink) 82%, var(--palette-surface));
+  --color-text-tertiary: color-mix(in srgb, var(--palette-ink) 80%, var(--palette-surface)); /* ≥ 4.5:1 on the page and table-head tints */
   --color-text-on-dark: #fff; /* white: primary buttons, active navigation, the orb label */
   --color-text-on-dark-secondary: color-mix(in srgb, #fff 84%, var(--palette-sidebar)); /* softened white: sidebar items */
   --color-text-on-dark-muted: color-mix(in srgb, #fff 68%, var(--palette-sidebar)); /* section labels, ≥ 4.5:1 on the sidebar */
   --color-link: var(--palette-accent-ink);
+  --color-text-label-green: var(--palette-label-green);
+  --color-text-note-green: var(--palette-note-green);
+  --color-figure: var(--palette-figure);
 
   /* Surfaces & borders */
   --color-canvas: var(--palette-page);
+  --color-panel: var(--palette-sage);
+  --color-panel-border: var(--palette-sage-border);
+  --color-panel-divider: var(--palette-sage-divider);
+  --color-band: var(--palette-band);
+  --color-band-border: var(--palette-band-border);
+  --color-band-title: var(--palette-band-title);
+  --color-pin: var(--palette-pin);
+  --color-pin-surface: var(--palette-page);
   --color-canvas-desktop: var(--palette-page); /* desktop page behind the cards */
   --color-pin: color-mix(in srgb, var(--palette-accent) 72%, #000); /* location pin, 3.3:1 on its tint */
   --color-surface: var(--palette-surface);

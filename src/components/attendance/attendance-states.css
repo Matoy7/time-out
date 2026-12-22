@@ -30,11 +30,11 @@
  * secondary to the big clock (no shadow, soft colors, compact).
  */
 .work-stats {
-  --work-stats-surface: #f1f5f0;
-  --work-stats-border: #dfe8df;
-  --work-stats-divider: #dce6dd;
-  --work-stats-label: #668075;
-  --work-stats-value: #075642;
+  --work-stats-surface: var(--color-panel);
+  --work-stats-border: var(--color-panel-border);
+  --work-stats-divider: var(--color-panel-divider);
+  --work-stats-label: var(--color-text-label-green);
+  --work-stats-value: var(--color-figure);
 
   display: grid;
   width: min(var(--state-max-width), 100%);
@@ -42,7 +42,7 @@
   margin: 0;
   padding: var(--space-1-5) 0;
   border: 1px solid var(--work-stats-border);
-  border-radius: 12px;
+  border-radius: var(--radius-button);
   background: var(--work-stats-surface);
   box-shadow: none;
 }

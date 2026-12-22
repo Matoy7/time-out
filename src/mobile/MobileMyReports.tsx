@@ -33,8 +33,8 @@ export function MobileMyReports() {
         />
 
         <div className="m-mr-stats">
-          <SummaryCard tone="warm" label="תקן שעות" value={formatDuration(m.targetMs)} sub={`${m.daysWorked} מתוך ${m.workdays} ימי עבודה`} />
-          <SummaryCard tone="green" label="שעות עבודה בפועל" value={formatDuration(m.workedMs)} sub={`מתוך ${formatDuration(m.targetMs)} שעות תקן`} />
+          <SummaryCard label="תקן שעות" value={formatDuration(m.targetMs)} sub={`${m.daysWorked} מתוך ${m.workdays} ימי עבודה`} />
+          <SummaryCard label="שעות עבודה בפועל" value={formatDuration(m.workedMs)} sub={`מתוך ${formatDuration(m.targetMs)} שעות תקן`} />
         </div>
 
         <MonthlyApproval

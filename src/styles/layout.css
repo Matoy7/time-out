@@ -29,7 +29,7 @@
 /* Wordmark: the product name as live text — Heebo ExtraBold 23px, white, natural letter spacing,
    centered on the clock mark beside it (line box = the mark's 32px height). */
 .sidebar .brand-name {
-  color: #fff;
+  color: var(--color-text-on-dark);
   font-family: var(--font-sans);
   font-size: 23px;
   font-weight: var(--font-weight-extrabold);
@@ -161,17 +161,6 @@
   color: var(--color-accent);
 }
 
-/* Active indicator on the item's start edge (right in RTL). */
-.nav-item.active::before {
-  content: '';
-  position: absolute;
-  top: var(--space-1-5);
-  bottom: var(--space-1-5);
-  inset-inline-start: 0;
-  width: var(--space-0-5);
-  border-radius: var(--radius-full) 0 0 var(--radius-full);
-  background: var(--color-accent);
-}
 
 /* Notification circle (secondary color, no number). Shown only when something needs attention. */
 .nav-badge {

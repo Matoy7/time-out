@@ -29,9 +29,9 @@ export function MyReportsPage() {
       </header>
 
       <div className="mr-stats">
-        <SummaryCard tone="warm" label="ימי עבודה" value={String(m.daysWorked)} sub={`מתוך ${m.workdays} ימי עבודה`} />
-        <SummaryCard tone="warm" label="תקן שעות" value={formatDuration(m.targetMs)} />
-        <SummaryCard tone="green" label="שעות עבודה בפועל" value={formatDuration(m.workedMs)} sub={`מתוך ${formatDuration(m.targetMs)} שעות תקן`} />
+        <SummaryCard label="ימי עבודה" value={String(m.daysWorked)} sub={`מתוך ${m.workdays} ימי עבודה`} />
+        <SummaryCard label="תקן שעות" value={formatDuration(m.targetMs)} />
+        <SummaryCard label="שעות עבודה בפועל" value={formatDuration(m.workedMs)} sub={`מתוך ${formatDuration(m.targetMs)} שעות תקן`} />
       </div>
 
       <section className="mr-section" aria-labelledby="mr-days-title">

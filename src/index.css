@@ -27,4 +27,23 @@
   a {
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* Browser surfaces in the palette: selection, caret, scrollbars, link underlines. */
+  ::selection {
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--palette-accent) 38%, transparent);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-primary-action);
+  }
+
+  html {
+    scrollbar-color: color-mix(in srgb, var(--palette-ink) 28%, transparent) transparent;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
 }

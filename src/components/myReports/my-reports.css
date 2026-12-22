@@ -54,39 +54,28 @@
   }
 }
 
-/* ---- Summary cards ---- */
+/* ---- Monthly summary ----
+ * One quiet panel split by hairlines (like the times panel on the attendance card), not a row of
+ * accent cards: label → figure → note, right-aligned, every figure on equal footing.
+ */
 .mr-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
 }
 
-/*
- * KPI cards: warm white (actual hours on a light sage), soft border, 20px corners and a very light
- * shadow. Label → figure → note, right-aligned; compact, the figure carries the weight.
- */
 .mr-stat {
-  --kpi-surface: #fffefc;
-  --kpi-border: #e9e1d6;
-  --kpi-label: #668075;
-  --kpi-value: #075642;
-  --kpi-note: #78877f;
-
   display: flex;
-  min-height: 0;
+  min-width: 0;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-1-5);
-  padding: 14px var(--space-3);
-  border: 1px solid var(--kpi-border);
-  border-radius: 20px;
-  background: var(--kpi-surface);
-  box-shadow: 0 4px 16px rgb(55 45 30 / 0.04);
+  padding: var(--space-2) var(--space-3);
 }
 
-.mr-stat-green {
-  --kpi-surface: #f0f5f0;
-  --kpi-border: #dde8df;
+.mr-stat + .mr-stat {
+  border-inline-start: 1px solid var(--color-card-border);
 }
 
 .mr-stat-copy {
@@ -97,25 +86,25 @@
 }
 
 .mr-stat-label {
-  color: var(--kpi-label);
-  font-size: 14px;
+  color: var(--color-text-label-green);
+  font-size: var(--text-label-size);
   font-weight: var(--font-weight-medium);
-  line-height: 20px;
+  line-height: var(--text-label-line);
 }
 
 .mr-stat-value {
-  color: var(--kpi-value);
+  color: var(--color-figure);
   font-family: var(--font-sans);
-  font-size: 35px;
-  font-weight: var(--font-weight-extrabold);
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
-  line-height: 38px;
+  line-height: 34px;
 }
 
 .mr-stat-sub {
-  color: var(--kpi-note);
-  font-size: 13px;
-  line-height: 18px;
+  color: var(--color-text-note-green);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
 }
 
 /* ---- Monthly approval ---- */
@@ -221,6 +210,7 @@
 }
 
 .mr-card {
+  container-type: inline-size;
   overflow: hidden;
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-card);
@@ -276,6 +266,15 @@
   color: var(--color-text-secondary);
   background: var(--color-card-inset);
   font-weight: var(--font-weight-medium);
+}
+
+/* Narrow content column (desktop layout beside the sidebar at ~800px): tighter cells so the table
+   fits its card instead of being clipped. */
+@container (max-width: 560px) {
+  .mr-table th,
+  .mr-table td {
+    padding-inline: var(--space-1);
+  }
 }
 
 .mr-table tbody tr:last-child > * {

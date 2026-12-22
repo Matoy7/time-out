@@ -44,12 +44,12 @@
  * The card's overflow: hidden keeps the band inside its rounded corners.
  */
 .punch-card .card-footer {
-  --location-band: #f5f0e7;
-  --location-band-border: #e5d8c5;
-  --location-title: #245b4b;
-  --location-address: #78877f;
-  --location-pin: #b18b50;
-  --location-pin-surface: #f5ebdd;
+  --location-band: var(--color-band);
+  --location-band-border: var(--color-band-border);
+  --location-title: var(--color-band-title);
+  --location-address: var(--color-text-note-green);
+  --location-pin: var(--color-pin);
+  --location-pin-surface: var(--color-pin-surface);
 
   padding-block: 20px;
   border-top: 1px solid var(--location-band-border);

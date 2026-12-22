@@ -36,10 +36,10 @@ export function MonthNav({ month, previous, next }: { month: string; previous?: 
   )
 }
 
-/** Summary figure: tinted card with a label, the value and an optional line under it. */
-export function SummaryCard({ tone, label, value, sub }: { tone: 'green' | 'warm'; label: string; value: string; sub?: string }) {
+/** Summary figure: one cell of the monthly summary panel — label, the value and an optional line under it. */
+export function SummaryCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className={`mr-stat mr-stat-${tone}`}>
+    <div className="mr-stat">
       <div className="mr-stat-copy">
         <span className="mr-stat-label text-label">{label}</span>
         <strong className="mr-stat-value" dir="ltr">
