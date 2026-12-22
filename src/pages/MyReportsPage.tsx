@@ -20,15 +20,13 @@ export function MyReportsPage() {
 
   return (
     <div className="page page-wide mr-page">
-      <header className="page-header">
+      {/* Title and month switcher on one row: title at the start (right), month at the end (left). */}
+      <header className="page-header mr-header">
         <h1 className="text-title" data-page-title tabIndex={-1}>
           הדיווחים שלי
         </h1>
-      </header>
-
-      <div className="mr-toolbar">
         <MonthNav month={m.month} previous={m.previous} next={m.next} />
-      </div>
+      </header>
 
       <div className="mr-stats">
         <SummaryCard tone="warm" label="ימי עבודה" value={String(m.daysWorked)} sub={`מתוך ${m.workdays} ימי עבודה`} />

@@ -1,5 +1,5 @@
 import { Card } from '@/components/ui'
-import { AbsenceReport, BackButton } from '@/components/absence/AbsenceReport'
+import { AbsenceReport } from '@/components/absence/AbsenceReport'
 import { MobileShell } from './MobileShell'
 
 /** דיווח היעדרות — mobile: a full page in the mobile shell (top bar, bottom navigation). */
@@ -8,7 +8,6 @@ export function MobileAbsence() {
     <MobileShell>
       <div className="m-absence">
         <header className="m-absence-header">
-          <BackButton />
           <h1 className="text-title" data-page-title tabIndex={-1}>
             דיווח היעדרות
           </h1>

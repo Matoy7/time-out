@@ -251,6 +251,7 @@
 }
 
 .icon-btn-on-dark {
+  border-radius: var(--radius-md); /* sidebar icon buttons keep their rounded-square corners */
   background: var(--color-surface-on-dark);
 }
 

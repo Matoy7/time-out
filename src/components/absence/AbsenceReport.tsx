@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui'
-import { AlertIcon, CheckCircleIcon, ChevronIcon } from '@/components/icons'
+import { AlertIcon, CheckCircleIcon } from '@/components/icons'
 import { ApprovalBadge } from '@/components/team/ApprovalBadge'
 import { ABSENCE_ICON as ICONS, ABSENCE_LABEL as LABEL } from './absenceTypes'
 import {
@@ -26,16 +26,6 @@ import './absence.css'
 
 /** A report still counts against new ones unless the manager rejected it. */
 const isActive = (a: Absence) => absenceStatus(a) !== 'rejected'
-
-/** "← חזרה" to the previous screen (or דיווח נוכחות when the page was opened directly). */
-export function BackButton() {
-  return (
-    <button type="button" className="absence-back" onClick={() => goBack('attendance')}>
-      <ChevronIcon className="icon-flip" size={18} />
-      חזרה
-    </button>
-  )
-}
 
 type Draft = { type: AbsenceType | null; from: string; to: string; note: string }
 const freshDraft = (): Draft => {
